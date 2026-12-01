@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
 import PageIntro from "@/components/PageIntro";
 import { drawings } from "@/content/company";
 
-export const metadata: Metadata = {
-  title: "Sample Drawings",
-  description:
-    "Sample RCC and structural steel detail drawings prepared by the Formscape Global detailing unit.",
-  alternates: { canonical: "/sample-drawings" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Sample Structural Drawings",
+  description: "Sample RCC and structural steel detail drawings from the Formscape Global detailing unit in Goa.",
+  path: "/sample-drawings",
+  image: "/images/drawings/structural-1.jpg",
+});
 
 export default function SampleDrawingsPage() {
   const rcc = drawings.filter((d) => d.src.includes("rcc"));

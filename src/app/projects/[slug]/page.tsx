@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
@@ -15,12 +16,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return {
-    title: `${project.name}, ${project.location}`,
-    description: `${project.summary} Structural engineering by Formscape Global.`,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { images: [projectCover(project)] },
-  };
+  // "Saptkoteshwar, Saptkoteshwar" reads badly: add the town only when the name lacks it.
+  const town = project.location.split(",")[0].trim();
+  const name = project.name.toLowerCase();
+  const named = town.split(/\s+/).some((w) => w.length > 3 && name.includes(w.toLowerCase())) || /\b(gmc|idc)\b/.test(name);
+  const title = named ? project.name : `${project.name}, ${town}`;
+  return pageMeta({
+    title,
+    description: `${project.summary} Structural engineering by Formscape Global, ${project.location}.`,
+    path: `/projects/${project.slug}`,
+    image: projectCover(project),
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

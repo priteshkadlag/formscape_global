@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageIntro from "@/components/PageIntro";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy Notice",
   description: "How Formscape Global handles the personal information you share through this website.",
-  alternates: { canonical: "/privacy" },
-  robots: { index: false },
-};
+  path: "/privacy",
+  noindex: true,
+});
 
 // DRAFT: needs legal review before launch (brief: References and QA sheet).
 export default function PrivacyPage() {

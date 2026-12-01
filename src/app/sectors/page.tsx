@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
@@ -6,12 +7,12 @@ import PageIntro from "@/components/PageIntro";
 import { projectCover, projectsInSector } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 
-export const metadata: Metadata = {
-  title: "Sectors",
+export const metadata: Metadata = pageMeta({
+  title: "Sectors We Design For",
   description:
-    "Structural engineering for luxury villas, hotels and resorts, industrial plants, commercial and institutional buildings, rehabilitation and warehousing, in Goa and across India.",
-  alternates: { canonical: "/sectors" },
-};
+    "Structural engineering for villas, hotels and resorts, industrial plants, commercial and institutional buildings, rehabilitation and warehouses in Goa and India.",
+  path: "/sectors",
+});
 
 export default function SectorsPage() {
   return (

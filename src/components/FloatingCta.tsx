@@ -12,7 +12,7 @@ export default function FloatingCta() {
   const waText = encodeURIComponent("Hello Formscape Global, I'd like to discuss a project.");
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex items-center gap-3 md:bottom-6 md:right-6">
+    <div data-testid="floating-cta" className="pointer-events-none fixed bottom-4 right-4 z-40 flex items-center gap-3 md:bottom-6 md:right-6">
       {!onContact && (
         <Link
           href="/contact"

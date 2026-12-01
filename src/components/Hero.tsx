@@ -231,6 +231,7 @@ export default function Hero() {
         <div data-beat="4" className={beat}>
           <p data-x className={caption}>{hero.four.caption}</p>
           <h1 className={`text-[clamp(3rem,9.5vw,9.5rem)] ${display}`}>
+            <span className="sr-only">Formscape Global, structural engineers in Goa: </span>
             {hero.four.lines.map((line) => (
               <span key={line} className={mask}>
                 <span data-l className="block">

@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import { Affiliations, ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
 import PageIntro from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
-import { companyProfile, directors, pillars, story, values, whyChoose } from "@/content/company";
+import { affiliations, companyProfile, directors, pillars, story, values, whyChoose } from "@/content/company";
+import { projects } from "@/content/projects";
+import { sectors } from "@/content/sectors";
+import { services } from "@/content/services";
+import { offices } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About Us: Structural Engineers in Goa",
   description:
-    "Formscape Global is a structural engineering practice in Alto Porvorim, Goa, led by Nayan Jivan Fatania and Lahira Salkar Fatania, working with architects and builders across India.",
-  alternates: { canonical: "/about" },
-};
+    "Formscape Global is a structural engineering practice in Alto Porvorim, Goa, led by Nayan Jivan Fatania and Lahira Salkar Fatania.",
+  path: "/about",
+  image: "/images/team/site-team.jpg",
+});
 
 export default function AboutPage() {
   return (
@@ -54,6 +60,32 @@ export default function AboutPage() {
               <p className="mt-3 leading-relaxed text-slate/75">{p.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="glance" className="bg-cream text-slate">
+        <div className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-28">
+          <h2 id="glance" className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">
+            Formscape Global at a glance
+          </h2>
+          <dl className="grid border-t border-slate/15 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Practice", "Structural engineering consultancy"],
+              ["Office", offices.map((o) => o.address.join(", ")).join(" · ")],
+              ["Directors", directors.map((d) => `${d.name} (${d.role})`).join(", ")],
+              ["Services", services.map((x) => x.title).join(", ")],
+              ["Sectors", sectors.map((x) => x.name).join(", ")],
+              ["Projects", `${projects.length} in Goa, Maharashtra and Andhra Pradesh`],
+              ["States served", "Goa, Maharashtra, Gujarat, Andhra Pradesh"],
+              ["Design codes", "IS 456, IS 800, IS 3370, IS 2974"],
+              ["Affiliations", affiliations.map((a) => a.name).join(", ")],
+            ].map(([k, v]) => (
+              <div key={k} className="border-b border-slate/15 py-5 sm:pr-8">
+                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-slate/55">{k}</dt>
+                <dd className="mt-2 leading-relaxed">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

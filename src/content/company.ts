@@ -5,8 +5,8 @@
 // here until the client confirms it.
 
 export const story = [
-  "Formscape Global is a structural engineering practice in Alto Porvorim, Goa. We are structural engineers who go beyond traditional structural engineering: we work closely with architects and builders to turn a vision into a structure that is safe, efficient and buildable.",
-  "The practice started on a small scale and grew steadily by serving clients in Goa, Maharashtra and Gujarat with quality output and client satisfaction. Today Formscape Global works for developers, architects, industry and hospitality clients across the country.",
+  "Formscape Global is a structural engineering practice in Alto Porvorim, Goa. Our engineers work closely with architects and builders to turn a design into a structure that is safe, efficient and buildable.",
+  "The practice started small and grew by working for clients in Goa, Maharashtra and Gujarat. Today it designs for developers, architects, industrial companies and hotels across the country.",
 ];
 
 export const directors = [
@@ -14,7 +14,7 @@ export const directors = [
     name: "Nayan Jivan Fatania",
     photo: "/images/team/nayan-jivan-fatania.jpg",
     role: "Founder & CEO",
-    bio: "A civil engineer who graduated from Goa College of Engineering, Farmagudi. Nayan has been involved in a wide range of construction and infrastructure projects, and leads Formscape Global as its founder.",
+    bio: "A civil engineer who graduated from Goa College of Engineering, Farmagudi. Nayan has worked on construction and infrastructure projects of many kinds, and leads Formscape Global as its founder.",
   },
   {
     name: "Lahira Salkar Fatania",
@@ -27,11 +27,11 @@ export const directors = [
 export const whyChoose = [
   {
     title: "Highly skilled team",
-    body: "Our structural engineers are experienced in solving complex structural problems and offering creative solutions that meet the project's needs.",
+    body: "Our structural engineers have years of experience with complex structural problems.",
   },
   {
     title: "Accurate mapping",
-    body: "A thorough approach to structural mapping supports problem-solving, design optimisation and accurate results.",
+    body: "We map the structure in detail before designing it, which helps us optimise the design and get accurate results.",
   },
   {
     title: "Clients across India",
@@ -39,7 +39,7 @@ export const whyChoose = [
   },
   {
     title: "Reliable support",
-    body: "From the first consultation to post-construction support, we give prompt responses, proactive issue resolution and attentive service.",
+    body: "From the first consultation to support after construction, we answer quickly and raise problems early.",
   },
 ];
 
@@ -48,15 +48,15 @@ export const values = ["Best quality", "Effective planning", "Dedication", "Reli
 export const pillars = [
   {
     title: "Explore",
-    body: "Discover possibilities, innovations and solutions in structural engineering.",
+    body: "We test several structural options before settling on one.",
   },
   {
     title: "Transform",
-    body: "Turn visions into reality and reshape the built environment.",
+    body: "We turn the architect's design into a structure that can be built.",
   },
   {
     title: "Elevate",
-    body: "Raise the quality, efficiency and sustainability of structural design.",
+    body: "We look for leaner, more efficient structures that use less material.",
   },
 ];
 
@@ -144,8 +144,8 @@ export const affiliations = [
 
 export const methodology = {
   intro: [
-    "At Formscape Global, designing a structure brings the science of engineering together with an artistic approach.",
-    "We follow a structural design methodology that produces safe, sound, efficient and robust structures that meet the relevant codes and requirements.",
+    "At Formscape Global, a structure starts with the architecture and is then proved by engineering.",
+    "We follow the same design method on every project, so each structure is safe, efficient and meets the relevant codes.",
   ],
   steps: [
     {
@@ -185,3 +185,41 @@ export const drawings = [
 ];
 
 export const companyProfile = "/downloads/formscape-global-company-profile.pdf";
+
+// Questions people ask before hiring a structural engineer. Shown on
+// /services with FAQPage structured data, so search and AI answer engines can
+// quote them. Every answer uses facts stated elsewhere on the site.
+export const faqs = [
+  {
+    q: "What does a structural engineer do on a building project?",
+    a: "A structural engineer designs the frame that carries the building's loads: foundations, columns, beams, slabs and roof. At Formscape Global we choose the structural system with the architect, analyse and design it in software, cross-check the results, and prepare the construction drawings.",
+  },
+  {
+    q: "Where does Formscape Global work?",
+    a: "Our office is in Alto Porvorim, Goa. We have designed projects across Goa, at Banda in Maharashtra, in Gujarat, and at Visakhapatnam Port in Andhra Pradesh, and we work for clients across India.",
+  },
+  {
+    q: "Which design codes do you follow?",
+    a: "Indian Standards: IS 456 for reinforced concrete, IS 800 for steel, IS 3370 for liquid retaining structures such as tanks and pools, and IS 2974 for machine foundations.",
+  },
+  {
+    q: "How much of a project's cost goes into the structure?",
+    a: "Roughly 35% of the cost of a building project, and close to 80% of an infrastructure project, is structural work. That is why value engineering the structure has a large effect on total project cost.",
+  },
+  {
+    q: "Can you review a structural design done by another consultant?",
+    a: "Yes. Through proof checking and independent review we check calculations, drawings and specifications against Indian Standards and the tender documents, and give you written findings. Your existing consultant stays on the project.",
+  },
+  {
+    q: "Do you prepare fabrication drawings for steel structures?",
+    a: "Yes. Our detailing unit prepares fabrication drawings for structural steel, pipework, sheet metal and custom fabrication, following your drawing standards or ours.",
+  },
+  {
+    q: "What kinds of structures do you design?",
+    a: "Private villas and villa developments, resort extensions, showrooms, mall roofs, industrial sheds and plants, breweries, swimming pools, machine foundations and 30 m exhaust stack towers.",
+  },
+  {
+    q: "What do you need from me to start?",
+    a: "The architectural drawings or a sketch, the site location, the type of structure and the stage the project is at. Send them through the enquiry form, on WhatsApp, or call +91 99219 99974.",
+  },
+];

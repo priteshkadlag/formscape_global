@@ -49,7 +49,7 @@ export default function PageIntro({
       <div className="relative mx-auto max-w-[1600px] px-5 pb-16 pt-36 md:px-10 md:pb-24 md:pt-48">
         {trail && (
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-cream/55">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.18em] text-cream/60">
               {trail.map((c, i) => (
                 <li key={c.href} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden="true">/</span>}
@@ -58,7 +58,7 @@ export default function PageIntro({
                       {c.label}
                     </span>
                   ) : (
-                    <Link href={c.href} className="link-underline hover:text-cream">
+                    <Link href={c.href} className="link-underline inline-flex min-h-6 items-center hover:text-cream">
                       {c.label}
                     </Link>
                   )}

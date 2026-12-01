@@ -76,7 +76,7 @@ export default function Footer() {
                   href={office.mapsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline mt-2 block w-fit text-sm font-semibold text-lime"
+                  className="link-underline mt-1 block w-fit py-1.5 text-sm font-semibold text-lime"
                 >
                   Get directions
                 </a>
@@ -90,7 +90,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-5 py-6 text-sm text-cream/55 pb-24 md:flex-row md:items-center md:justify-between md:px-10">
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             <span>© 2026 Formscape Global</span>
-            <Link href="/privacy" className="link-underline hover:text-cream">
+            <Link href="/privacy" className="link-underline inline-block py-1 hover:text-cream">
               Privacy
             </Link>
           </p>

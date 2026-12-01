@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
@@ -15,11 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/sectors/[slug]">): Promise<Metadata> {
   const sector = getSector((await params).slug);
   if (!sector) return {};
-  return {
-    title: `${sector.name}: Structural Engineering`,
-    description: sector.intro,
-    alternates: { canonical: `/sectors/${sector.slug}` },
-  };
+  const cover = [...projectsInSector(sector.slug)].sort((a, b) => b.photos - a.photos)[0];
+  return pageMeta({
+    title: sector.name,
+    description: `${sector.name} structural engineering in Goa. ${sector.intro}`,
+    path: `/sectors/${sector.slug}`,
+    image: cover ? projectCover(cover) : undefined,
+  });
 }
 
 export default async function SectorPage({ params }: PageProps<"/sectors/[slug]">) {

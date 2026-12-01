@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,11 +18,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return {
+  return pageMeta({
     title: `${service.title} in Goa`,
-    description: `${service.summary} Formscape Global, structural engineers in Alto Porvorim, Goa.`,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+    description: `${service.summary} Structural engineers in Porvorim, Goa.`,
+    path: `/services/${service.slug}`,
+    image: service.image,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {

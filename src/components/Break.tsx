@@ -65,7 +65,7 @@ export default function Break() {
         <div className="vignette absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-14 md:px-10 md:pb-24">
           <h2 className="text-[clamp(2.4rem,6.5vw,6.5rem)] font-bold leading-[0.98] tracking-[-0.03em]">
-            <Lines lines={["Some structures", "are calculated.", "Ours are considered."]} />
+            <Lines lines={["Every design", "is calculated,", "then cross-checked."]} />
           </h2>
         </div>
       </div>

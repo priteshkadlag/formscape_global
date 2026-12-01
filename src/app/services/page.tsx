@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
+import Faq from "@/components/Faq";
 import PageIntro from "@/components/PageIntro";
 import { methodology } from "@/content/company";
 import { services } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "Structural Engineering Services",
   description:
-    "Structural design, concrete and steel structures, composite and liquid retaining structures, machine foundations, value engineering, proof checking and fabrication drawings from Formscape Global, Goa.",
-  alternates: { canonical: "/services" },
-};
+    "Structural design, RCC and steel structures, composite and liquid retaining structures, machine foundations, proof checking, value engineering and drawings.",
+  path: "/services",
+  image: "/images/services/steel-structures.jpg",
+});
 
 export default function ServicesPage() {
   return (
@@ -80,6 +83,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <Faq />
       <CtaBand cta="Request a consultation" />
     </>
   );

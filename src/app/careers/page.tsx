@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Careers",
   description:
     "Work with Formscape Global, a structural engineering practice in Alto Porvorim, Goa. Send us your CV for structural engineering and detailing roles.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+  image: "/images/team/office-team.jpg",
+});
 
 const qualities = [
   {

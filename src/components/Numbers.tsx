@@ -55,7 +55,7 @@ export default function Numbers({ showTeam = true }: { showTeam?: boolean }) {
               Leadership
             </p>
             <h2 className="text-[clamp(2.4rem,5.2vw,5rem)] font-bold leading-[1] tracking-[-0.03em]">
-              <Lines lines={["Two engineers.", "One standard."]} />
+              <Lines lines={["Led by", "two engineers."]} />
             </h2>
           </div>
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">

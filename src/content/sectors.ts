@@ -35,7 +35,7 @@ const all: Sector[] = [
     short: "Villas & residences",
     headline: "Structure that keeps the architecture intact.",
     intro:
-      "Hillside plots, coastal air, long cantilevers and clean open spans. We work alongside the architect so the structure supports the design instead of reshaping it, from private villas to multi-villa developments.",
+      "Hillside plots, coastal air, long cantilevers and open spans. On private villas and multi-villa developments, we work alongside the architect so the structure supports the design.",
     design: [
       "Private villas and bungalows",
       "Row villas and villa developments",
@@ -47,7 +47,7 @@ const all: Sector[] = [
     concerns: [
       {
         title: "Architectural intent",
-        body: "Slender members, open spans and cantilevers are planned with the architect from concept stage, not negotiated away at the end.",
+        body: "Slender members, open spans and cantilevers are planned with the architect from the concept stage, so they make it into the final design.",
       },
       {
         title: "Durability by the coast",
@@ -55,7 +55,7 @@ const all: Sector[] = [
       },
       {
         title: "Cost of the frame",
-        body: "Alternative structural systems are compared so the villa gets an efficient frame, not an over-designed one.",
+        body: "Alternative structural systems are compared so the villa gets an efficient frame without excess material.",
       },
     ],
     services: ["structural-design", "concrete-structures", "steel-structures", "liquid-retaining-structures"],
@@ -71,7 +71,7 @@ const all: Sector[] = [
       "Lateral systems, transfer structures and foundation efficiency for multi-storey and redevelopment projects.",
     design: ["Shear wall and frame systems", "Transfer structures", "Foundation optimisation"],
     concerns: [
-      { title: "Cost", body: "Structural systems compared for total cost, not just member size." },
+      { title: "Cost", body: "Structural systems compared on total cost." },
       { title: "Coordination", body: "Structure planned around services and architecture early." },
       { title: "Constructability", body: "Details that can be built quickly and checked easily on site." },
     ],
@@ -127,7 +127,7 @@ const all: Sector[] = [
     concerns: [
       {
         title: "Production constraints",
-        body: "Clear spans, crane loads and equipment layouts set the structural grid, not the other way round.",
+        body: "Clear spans, crane loads and equipment layouts decide the structural grid.",
       },
       {
         title: "Cost and speed",
@@ -193,7 +193,7 @@ const all: Sector[] = [
       },
       {
         title: "Safety",
-        body: "Strengthening is designed where the assessment shows it is needed, not by default.",
+        body: "Strengthening is designed only where the assessment shows it is needed.",
       },
       {
         title: "Keeping what works",

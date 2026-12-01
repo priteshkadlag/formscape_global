@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
@@ -6,12 +7,12 @@ import PageIntro from "@/components/PageIntro";
 import { methodology } from "@/content/company";
 import { services } from "@/content/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Structural Design Methodology",
   description:
-    "How Formscape Global designs structures: concept, analysis and design in software, thorough cross-checking, and construction drawings to IS 456, IS 800, IS 3370 and IS 2974.",
-  alternates: { canonical: "/methodology" },
-};
+    "How we design structures: concept with the architect, analysis in software, cross-checking, and drawings to IS 456, IS 800, IS 3370 and IS 2974.",
+  path: "/methodology",
+});
 
 export default function MethodologyPage() {
   const coded = services.filter((s) => s.code);

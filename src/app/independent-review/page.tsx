@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
 
-export const metadata: Metadata = {
-  title: "Independent Structural Review",
+export const metadata: Metadata = pageMeta({
+  title: "Independent Structural Design Review",
   description:
-    "Already have a structural consultant? Formscape Global offers independent proof checking, peer review and value engineering that complements your existing design team.",
-  alternates: { canonical: "/independent-review" },
-};
+    "Already have a structural consultant? Get independent proof checking and value engineering of your structural design, with a written report.",
+  path: "/independent-review",
+  image: "/images/drawings/rcc-1.jpg",
+});
 
 const reviews = [
   {
@@ -38,7 +40,7 @@ export default function IndependentReviewPage() {
       <PageIntro
         eyebrow="Independent review"
         title="Already have a structural consultant?"
-        body="Keep them. We offer an independent second look: proof checking and value engineering that complements your design team, it does not replace it."
+        body="Keep them. We can add an independent second look, with proof checking and value engineering alongside your design team."
         crumbs={[{ label: "Independent review", href: "/independent-review" }]}
         image="/images/drawings/rcc-1.jpg"
       >
@@ -75,7 +77,7 @@ export default function IndependentReviewPage() {
           <div className="lg:col-span-5">
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-lime">How it works</p>
             <h2 className="text-[clamp(2.2rem,4.6vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em]">
-              Clear scope. Confidential. Written findings.
+              An agreed scope, confidential handling and a written report.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-cream/75">
               Documents you share are used only for the review. We work within the permissions agreed with you, and

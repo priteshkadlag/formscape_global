@@ -40,7 +40,8 @@ export default function ProjectExplorer({ projects, sectors }: { projects: Proje
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} projects
       </p>
-      <ul className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
+      <h2 className="sr-only">Project list</h2>
+      <ul aria-label="Projects" className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map((p, i) => (
           <li key={p.slug}>
             <ProjectCard project={p} priority={i < 3} />

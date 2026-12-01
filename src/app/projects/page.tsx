@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
 import ProjectExplorer from "@/components/ProjectExplorer";
 import { projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 
-export const metadata: Metadata = {
-  title: "Projects",
+export const metadata: Metadata = pageMeta({
+  title: "Structural Engineering Projects",
   description:
-    "Villas, resorts, showrooms, breweries, industrial sheds and stack towers: structural engineering projects by Formscape Global across Goa, Maharashtra and beyond.",
-  alternates: { canonical: "/projects" },
-};
+    "Projects across Goa, Maharashtra and Andhra Pradesh: villas, resorts, showrooms, breweries, industrial sheds, mall roofs and 30 m stack towers.",
+  path: "/projects",
+  image: "/images/projects/caculo-mall-roof-panaji/01.jpg",
+});
 
 export default function ProjectsPage() {
   return (

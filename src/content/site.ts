@@ -75,7 +75,7 @@ export const hero = {
   caption: "Formscape Global · Structural engineers",
   one: ["Before a building", "stands,"],
   two: ["someone proves", "it can."],
-  three: ["Every span.", "Every load.", "Accounted for."],
+  three: ["Every span", "and every load,", "accounted for."],
   four: {
     caption: "Rethinking structural engineering",
     lines: ["Structuring", "the future."],
@@ -86,11 +86,11 @@ export const hero = {
 export const about = {
   eyebrow: "Who we are",
   statement:
-    "We are structural engineers who work closely with architects and builders to turn a vision into something that stands. Designed, detailed and checked, from concept to construction documents.",
+    "We are structural engineers who work with architects and builders on the structure of their buildings. We design, detail and check it, from the first concept to the construction documents.",
   pillars: [
     {
       title: "Explore",
-      body: "Every brief starts with options. We test systems and materials until the structure fits the architecture, not the other way round.",
+      body: "Every brief starts with options. We test structural systems and materials until one fits the architecture.",
       image: "/images/wada.jpg",
       alt: "Column reinforcement cages rising from a slab on site",
     },
@@ -102,7 +102,7 @@ export const about = {
     },
     {
       title: "Elevate",
-      body: "Leaner sections, cleaner details, fewer surprises during construction. Quality and economy, raised together.",
+      body: "We aim for leaner sections and cleaner details, which means fewer surprises during construction and less material to pay for.",
       image: "/images/verla.jpeg",
       alt: "Formscape engineers checking slab reinforcement on site",
     },

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Contact from "@/components/Contact";
 import PageIntro from "@/components/PageIntro";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us",
   description:
-    "Discuss your project with Formscape Global. Call +91 99219 99974, email, WhatsApp or visit our office at Nova Cidade Complex, Alto Porvorim, Goa.",
-  alternates: { canonical: "/contact" },
-};
+    "Call +91 99219 99974, WhatsApp or email Formscape Global, or visit our office at Nova Cidade Complex, Alto Porvorim, Goa 403521.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -16,7 +17,7 @@ export default function ContactPage() {
       <PageIntro
         eyebrow="Contact us"
         title="Discuss your project."
-        body="Connect with our team for engineering solutions that move your project forward. Tell us about your site, structure and stage."
+        body="Tell us about your site, the structure and what stage the project is at, and an engineer will get back to you."
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
       <Contact />

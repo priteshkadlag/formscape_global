@@ -17,7 +17,7 @@ export default function ProjectCard({ project, priority }: { project: Project; p
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         {sector && (
-          <span className="absolute left-3 top-3 bg-lime px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ink">
+          <span className="absolute left-3 top-3 bg-lime px-2.5 py-1 font-mono text-xs uppercase tracking-[0.14em] text-ink">
             {sector.short}
           </span>
         )}
