@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { projects } from "@/content/site";
 import { Lines } from "./Reveal";
@@ -96,7 +97,9 @@ export default function Projects() {
                 {project.type}
               </span>
               <h3 className="mt-4 text-[clamp(2rem,4.2vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em]">
-                {project.name}
+                <Link href={`/projects/${project.slug}`} className="link-underline after:absolute after:inset-0">
+                  {project.name}
+                </Link>
               </h3>
               <div className="mt-4 flex flex-col gap-1 md:flex-row md:items-baseline md:gap-8">
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-cream/70">
@@ -109,17 +112,28 @@ export default function Projects() {
         ))}
 
         <div className="flex items-center px-5 py-24 md:px-10 lg:w-[46vw] lg:shrink-0 lg:justify-center lg:py-0">
-          <a href="#contact" className="group inline-flex flex-col gap-4">
-            <span className="text-[clamp(2.4rem,4.6vw,4.75rem)] font-bold leading-[1] tracking-[-0.03em]">
-              Your project
-              <br />
-              could be <span className="text-lime">next.</span>
-            </span>
-            <span className="flex items-center gap-3 font-semibold">
-              Talk to an engineer
-              <span className="inline-block h-px w-10 bg-cream transition-all duration-500 group-hover:w-20" />
-            </span>
-          </a>
+          <div className="flex flex-col gap-10">
+            <Link href="/projects" className="group inline-flex flex-col gap-4">
+              <span className="text-[clamp(2.4rem,4.6vw,4.75rem)] font-bold leading-[1] tracking-[-0.03em]">
+                All <span className="text-lime">projects</span>
+              </span>
+              <span className="flex items-center gap-3 font-semibold">
+                Explore our work
+                <span className="inline-block h-px w-10 bg-cream transition-all duration-500 group-hover:w-20" />
+              </span>
+            </Link>
+            <Link href="/contact" className="group inline-flex flex-col gap-4">
+              <span className="text-[clamp(2.4rem,4.6vw,4.75rem)] font-bold leading-[1] tracking-[-0.03em]">
+                Your project
+                <br />
+                could be <span className="text-lime">next.</span>
+              </span>
+              <span className="flex items-center gap-3 font-semibold">
+                Talk to an engineer
+                <span className="inline-block h-px w-10 bg-cream transition-all duration-500 group-hover:w-20" />
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

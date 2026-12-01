@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { hero } from "@/content/site";
 
@@ -242,18 +243,18 @@ export default function Hero() {
             {hero.four.body}
           </p>
           <div data-x className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="flex h-13 items-center bg-lime px-7 font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5"
             >
-              Start a project
-            </a>
-            <a
-              href="#projects"
+              Discuss your project
+            </Link>
+            <Link
+              href="/projects"
               className="flex h-13 items-center border border-cream/50 px-7 font-semibold transition-colors duration-300 hover:bg-cream hover:text-ink"
             >
-              See our work
-            </a>
+              Explore our work
+            </Link>
           </div>
         </div>
 

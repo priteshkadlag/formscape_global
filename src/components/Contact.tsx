@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent } from "react";
-import { site } from "@/content/site";
+import { offices, site } from "@/content/site";
 import { Lines, Reveal } from "./Reveal";
 
 const field =
@@ -38,27 +38,29 @@ export default function Contact() {
 
           <Reveal>
             <dl className="mt-14 grid gap-10 sm:grid-cols-2">
-              <div>
-                <dt className="font-mono text-xs uppercase tracking-[0.25em] text-slate/55">
-                  Office
-                </dt>
-                <dd className="mt-3 text-base leading-relaxed">
-                  {site.address.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                  <span className="block text-slate/60">{site.landmark}</span>
-                  <a
-                    href={site.mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline mt-3 inline-block font-semibold"
-                  >
-                    Get directions
-                  </a>
-                </dd>
-              </div>
+              {offices.map((office) => (
+                <div key={office.city}>
+                  <dt className="font-mono text-xs uppercase tracking-[0.25em] text-slate/55">
+                    {offices.length > 1 ? office.label : "Office"}
+                  </dt>
+                  <dd className="mt-3 text-base leading-relaxed">
+                    {office.address.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                    {office.landmark && <span className="block text-slate/60">{office.landmark}</span>}
+                    <a
+                      href={office.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline mt-3 inline-block font-semibold"
+                    >
+                      Get directions
+                    </a>
+                  </dd>
+                </div>
+              ))}
               <div>
                 <dt className="font-mono text-xs uppercase tracking-[0.25em] text-slate/55">
                   Talk to us

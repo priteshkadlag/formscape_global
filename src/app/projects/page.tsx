@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
+import PageIntro from "@/components/PageIntro";
+import ProjectExplorer from "@/components/ProjectExplorer";
+import { projects } from "@/content/projects";
+import { sectors } from "@/content/sectors";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Villas, resorts, showrooms, breweries, industrial sheds and stack towers: structural engineering projects by Formscape Global across Goa, Maharashtra and beyond.",
+  alternates: { canonical: "/projects" },
+};
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Our projects"
+        title="Structures we have engineered."
+        body={`${projects.length} projects across Goa, Maharashtra and Andhra Pradesh, from private villas to industrial plants. Filter by sector to find work like yours.`}
+        crumbs={[{ label: "Projects", href: "/projects" }]}
+        image="/images/projects/caculo-mall-roof-panaji/01.jpg"
+      />
+      <section className="bg-cream text-slate">
+        <div className="mx-auto max-w-[1600px] px-5 py-16 md:px-10 md:py-24">
+          <ProjectExplorer projects={projects} sectors={sectors} />
+        </div>
+      </section>
+      <CtaBand title="Your project could be next." cta="Discuss a similar project" />
+    </>
+  );
+}

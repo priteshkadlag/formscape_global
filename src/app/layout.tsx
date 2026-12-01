@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import FloatingCta from "@/components/FloatingCta";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -14,7 +18,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Formscape Global | Rethinking Structural Engineering",
+  metadataBase: new URL("https://formscapeglobal.com"),
+  title: {
+    default: "Formscape Global | Rethinking Structural Engineering",
+    template: "%s | Formscape Global",
+  },
   description:
     "Formscape Global is a structural engineering practice in Goa, India: structural design, fabrication drawings, proof checking, steel structures and value engineering for architects and builders.",
   openGraph: {
@@ -51,7 +59,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jakarta.variable} ${geistMono.variable} antialiased`}>
       <body>
-        {children}
+        <div className="grain" aria-hidden="true" />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-lime focus:px-4 focus:py-3 focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <FloatingCta />
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

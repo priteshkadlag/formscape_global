@@ -1,12 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { nav, site } from "@/content/site";
 import { Logo } from "./Logo";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close the mobile menu whenever the route changes.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -29,19 +39,20 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-[1600px] items-center justify-between px-5 md:px-10">
-        <a href="#top" aria-label="Formscape Global, back to top">
+        <Link href="/" aria-label="Formscape Global, home">
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className="link-underline text-sm font-medium tracking-wide"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -52,12 +63,12 @@ export default function Header() {
           >
             {site.phone}
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="hidden h-11 items-center bg-lime px-5 text-sm font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:flex"
           >
-            Start a project
-          </a>
+            Discuss your project
+          </Link>
           <button
             type="button"
             className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
@@ -85,13 +96,14 @@ export default function Header() {
           <ul className="flex flex-col">
             {nav.map((item) => (
               <li key={item.href} className="border-b border-cream/10">
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   className="block py-4 text-3xl font-semibold tracking-tight"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -99,13 +111,13 @@ export default function Header() {
             <a href={site.phoneHref} className="text-lg font-medium">
               {site.phone}
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setOpen(false)}
               className="flex h-12 items-center justify-center bg-lime font-semibold text-ink"
             >
-              Start a project
-            </a>
+              Discuss your project
+            </Link>
           </div>
         </nav>
       )}

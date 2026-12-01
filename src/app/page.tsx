@@ -1,14 +1,13 @@
 import About from "@/components/About";
 import Break from "@/components/Break";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Preloader from "@/components/Preloader";
+import { ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
+import Preloader from "@/components/Preloader";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
-import SmoothScroll from "@/components/SmoothScroll";
+import Testimonials from "@/components/Testimonials";
 
 export default function Home() {
   return (
@@ -17,25 +16,15 @@ export default function Home() {
       <noscript>
         <style>{"#preloader{display:none}"}</style>
       </noscript>
-      <div className="grain" aria-hidden="true" />
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-lime focus:px-4 focus:py-3 focus:font-semibold focus:text-ink"
-      >
-        Skip to content
-      </a>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Numbers />
-        <Break />
-        <Contact />
-      </main>
-      <Footer />
-      <SmoothScroll />
+      <Hero />
+      <About />
+      <Services />
+      <Projects />
+      <Numbers />
+      <Break />
+      <Testimonials />
+      <ClientLogos title="Trusted by" />
+      <Contact />
     </>
   );
 }

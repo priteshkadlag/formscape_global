@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import { numbers, team } from "@/content/site";
 import { Lines, Reveal } from "./Reveal";
 
-export default function Numbers() {
+export default function Numbers({ showTeam = true }: { showTeam?: boolean }) {
   const list = useRef<HTMLDListElement>(null);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export default function Numbers() {
           ))}
         </dl>
 
+        {showTeam && (
         <div id="team" className="mt-28 grid scroll-mt-28 gap-12 md:mt-44 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-lime">
@@ -59,6 +61,15 @@ export default function Numbers() {
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
             {team.map((person, i) => (
               <Reveal key={person.name} delay={i * 0.1}>
+                <div className="relative mb-6 aspect-[4/5] overflow-hidden bg-ink">
+                  <Image
+                    src={person.photo}
+                    alt={person.name}
+                    fill
+                    sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
                 <div className="border-t border-lime pt-6">
                   <p className="font-mono text-xs uppercase tracking-[0.25em] text-cream/60">
                     {person.role}
@@ -72,6 +83,7 @@ export default function Numbers() {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,46 @@
-// All home page copy lives here so it can be edited without touching components.
+// Site-wide settings and home page copy. Longer content lives next to this
+// file: services.ts, sectors.ts, projects.ts, company.ts.
+//
+// `published: false` (in those files) hides an item everywhere on the site.
+// Use it for anything the client has not yet approved, so no unverified claim
+// goes live.
+
+import { directors } from "./company";
+import { featuredProjects, projectCover, projects as projectList } from "./projects";
+import { sectors as sectorList } from "./sectors";
+import { services as serviceList } from "./services";
+
+export type Office = {
+  city: string;
+  label: string;
+  address: string[];
+  landmark?: string;
+  mapsHref: string;
+};
+
+const mapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+// Offices, head office first. To add the Mumbai office, append an entry here;
+// it then appears on the Contact page, in the footer and in structured data.
+export const offices: Office[] = [
+  {
+    city: "Goa",
+    label: "Head office, Goa",
+    address: [
+      "Office No. 113/114, First Floor, Building No. S3",
+      "Nova Cidade Complex, Alto – Porvorim",
+      "Goa 403521",
+    ],
+    landmark: "Near Mall De Goa",
+    mapsHref: mapsSearch("Nova Cidade Complex, Alto Porvorim, Goa 403521"),
+  },
+  // {
+  //   city: "Mumbai",
+  //   label: "Mumbai office",
+  //   address: ["<line 1>", "<line 2>", "Mumbai <PIN>"],
+  //   mapsHref: mapsSearch("<full address>"),
+  // },
+];
 
 export const site = {
   name: "Formscape Global",
@@ -7,27 +49,26 @@ export const site = {
   phoneHref: "tel:+919921999974",
   whatsapp: "919921999974",
   email: "nayan@formscapeglobal.com",
-  address: [
-    "Office No. 113/114, First Floor, Building No. S3",
-    "Nova Cidade Complex, Alto – Porvorim",
-    "Goa 403521",
-  ],
-  landmark: "Near Mall De Goa",
-  mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Nova+Cidade+Complex+Alto+Porvorim+Goa+403521",
+  address: offices[0].address,
+  landmark: offices[0].landmark,
+  mapsHref: offices[0].mapsHref,
   social: [
     { label: "LinkedIn", href: "https://in.linkedin.com/in/nayan-fatania-b45277102" },
     { label: "Instagram", href: "https://www.instagram.com/nayanfatania_associates/" },
     { label: "Facebook", href: "https://www.facebook.com/formscapeglobal" },
+    { label: "X", href: "https://twitter.com/nayn0507" },
   ],
+  url: "https://formscapeglobal.com",
+  mapEmbed:
+    "https://maps.google.com/maps?q=Nova%20Cidade%20Complex%2C%20Alto%20Porvorim%2C%20Goa%20403521&t=m&z=16&output=embed&iwloc=near",
 };
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Team", href: "#team" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Sectors", href: "/sectors" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const hero = {
@@ -69,40 +110,10 @@ export const about = {
   image: { src: "/images/verla.jpeg", alt: "Formscape engineers checking slab reinforcement on site" },
 };
 
-export const services = [
-  {
-    title: "Structural Design",
-    body: "Complete design from concept development through detailed analysis to construction documentation.",
-  },
-  {
-    title: "Fabrication Drawing",
-    body: "Shop-ready drawings for structural steel, pipework, sheet metal and custom fabrication.",
-  },
-  {
-    title: "Proof Checking",
-    body: "Independent review of calculations, drawings and documents before anything is built.",
-  },
-  {
-    title: "Steel Structures",
-    body: "Portal frames, trusses and roofs designed for strength, durability and economy.",
-  },
-  {
-    title: "Liquid Retaining Structures",
-    body: "Tanks, reservoirs and pools that resist hydraulic pressure and stay watertight.",
-  },
-  {
-    title: "Composite Structures",
-    body: "Systems that combine materials to get lighter, stronger members.",
-  },
-  {
-    title: "Machine Foundations",
-    body: "Foundations for heavy equipment, with vibration control and soil evaluation.",
-  },
-  {
-    title: "Value Engineering",
-    body: "Function, cost and performance rebalanced to cut cost without losing value.",
-  },
-];
+// The home page "What we do" scene shows eight services.
+export const services = serviceList
+  .filter((x) => x.home)
+  .map((x) => ({ slug: x.slug, title: x.title, body: x.summary }));
 
 export const sectors = [
   "Villas",
@@ -115,65 +126,22 @@ export const sectors = [
   "Steel roofs",
 ];
 
-export const projects = [
-  {
-    name: "Shed for Pai Kane Group",
-    place: "Banda, Maharashtra",
-    type: "Industrial",
-    detail: "1,500 m² steel portal frame with a 20 m span and bolted connections.",
-    image: "/images/banda.jpeg",
-    alt: "Steel portal frame and roof sheeting of the shed at Banda",
-  },
-  {
-    name: "Serraulim Villa",
-    place: "Margao, Goa",
-    type: "Residential",
-    detail: "RCC framed villas. Architect: Pratik Kurtarkar.",
-    image: "/images/serraulim.jpeg",
-    alt: "Concrete frame of Serraulim Villa under construction",
-  },
-  {
-    name: "Industrial Shed, Corlim IDC",
-    place: "Corlim, Goa",
-    type: "Industrial",
-    detail: "Steel shed for an industrial estate plot.",
-    image: "/images/corlim.jpeg",
-    alt: "Render of the industrial shed at Corlim IDC",
-  },
-  {
-    name: "Villa at Siolim",
-    place: "Siolim, Goa",
-    type: "Residential",
-    detail: "Two-storey private villa.",
-    image: "/images/siolim.jpeg",
-    alt: "Render of the white two-storey villa at Siolim",
-  },
-  {
-    name: "Kings Mansion",
-    place: "Candolim, Goa",
-    type: "Residential",
-    detail: "Private mansion. Architect: Gauravi Creations.",
-    image: "/images/kings.jpeg",
-    alt: "Kings Mansion in Candolim during construction",
-  },
-];
+// Home page filmstrip: featured projects with their cover photo.
+export const projects = featuredProjects.slice(0, 8).map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  place: p.location,
+  type: sectorList.find((sec) => p.sectors.includes(sec.slug))?.short ?? "",
+  detail: p.summary,
+  image: projectCover(p),
+  alt: p.alt,
+}));
 
 export const numbers = [
-  { value: 33, suffix: "", label: "Projects in the portfolio" },
+  { value: projectList.length, suffix: "", label: "Projects in the portfolio" },
   { value: 30, suffix: " m", label: "Exhaust stack towers at Mopa Airport and Vizag Port" },
   { value: 20, suffix: " m", label: "Clear-span steel portal frame at Banda" },
-  { value: 3, suffix: "", label: "States served: Goa, Maharashtra, Gujarat" },
+  { value: 4, suffix: "", label: "States served: Goa, Maharashtra, Gujarat, Andhra Pradesh" },
 ];
 
-export const team = [
-  {
-    name: "Nayan Jivan Fatania",
-    role: "Founder & CEO",
-    body: "Civil engineer from Goa College of Engineering, Farmagudi. Founded the practice as Nayan Fatania & Associates, now Formscape Global.",
-  },
-  {
-    name: "Lahira Salkar Fatania",
-    role: "COO",
-    body: "Master's in Structural Engineering from Goa College of Engineering. Leads research and design of complex structures.",
-  },
-];
+export const team = directors.map((d) => ({ name: d.name, role: d.role, body: d.bio, photo: d.photo }));

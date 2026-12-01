@@ -145,7 +145,37 @@ body {
   }
 }
 
+/* Client logo rows: slower, reversible, pause on hover or keyboard focus. */
+.logo-marquee {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+
+.logo-marquee[data-reverse] {
+  animation-direction: reverse;
+}
+
+.logo-track:hover .logo-marquee,
+.logo-track:focus-within .logo-marquee {
+  animation-play-state: paused;
+}
+
+/* Fade the logo rows out at both edges. */
+.fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .logo-marquee [data-clone] {
+    display: none;
+  }
+
   .marquee,
   .grain,
   .kenburns,
