@@ -12,13 +12,13 @@ export const story = [
 export const directors = [
   {
     name: "Nayan Jivan Fatania",
-    photo: "/images/team/nayan-jivan-fatania.jpg",
+    photo: "/images/team/nayan-jivan-fatania.webp",
     role: "Founder & CEO",
     bio: "A civil engineer who graduated from Goa College of Engineering, Farmagudi. Nayan has worked on construction and infrastructure projects of many kinds, and leads Formscape Global as its founder.",
   },
   {
     name: "Lahira Salkar Fatania",
-    photo: "/images/team/lahira-salkar-fatania.jpg",
+    photo: "/images/team/lahira-salkar-fatania.webp",
     role: "Chief Operating Officer",
     bio: "Holds a Master's in Structural Engineering from Goa College of Engineering, Farmagudi. Lahira specialises in the research and design of complex structures, and works closely with clients, architects and contractors to reach each project's goals.",
   },
