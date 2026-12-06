@@ -1,6 +1,5 @@
 import { directors, faqs } from "@/content/company";
 import { projects } from "@/content/projects";
-import { sectors } from "@/content/sectors";
 import { services } from "@/content/services";
 import { offices, site } from "@/content/site";
 
@@ -11,9 +10,9 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> Structural engineering consultancy in Alto Porvorim, Goa, India. Structural design, steel and concrete structures, proof checking, value engineering and fabrication drawings for architects, developers, industry and hotels.`,
+    `> Structural engineering consultancy in Alto Porvorim, Goa, India, with an office in Mumbai. Known for design and cost optimisation: senior engineers review the architect's plans to find the most efficient structure (fewer columns, better beam layouts, lower structural cost). Also RCC, steel, long-span and composite structures, value engineering, proof checking and fabrication drawings for architects, developers, industry and hotels.`,
     "",
-    `- Office: ${offices.map((o) => o.address.join(", ")).join("; ")}`,
+    `- Offices: ${offices.map((o) => (o.address.length ? o.address.join(", ") : o.city)).join("; ")}`,
     `- Phone / WhatsApp: ${site.phone}`,
     `- Email: ${site.email}`,
     `- Directors: ${directors.map((d) => `${d.name}, ${d.role}`).join("; ")}`,
@@ -28,9 +27,6 @@ export function GET() {
     "",
     "## Services",
     ...services.map((s) => `- [${s.title}](${u(`/services/${s.slug}`)}): ${s.summary}`),
-    "",
-    "## Sectors",
-    ...sectors.map((s) => `- [${s.name}](${u(`/sectors/${s.slug}`)}): ${s.headline}`),
     "",
     "## Selected projects",
     ...projects

@@ -8,20 +8,20 @@
 import { directors } from "./company";
 import { featuredProjects, projectCover, projects as projectList } from "./projects";
 import { sectors as sectorList } from "./sectors";
-import { services as serviceList } from "./services";
 
 export type Office = {
   city: string;
   label: string;
+  /** Empty until the street address is confirmed; the office then shows by city only. */
   address: string[];
   landmark?: string;
-  mapsHref: string;
+  mapsHref?: string;
 };
 
 const mapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-// Offices, head office first. To add the Mumbai office, append an entry here;
-// it then appears on the Contact page, in the footer and in structured data.
+// Offices, head office first. Each entry appears on the Contact page, in the
+// footer and in structured data.
 export const offices: Office[] = [
   {
     city: "Goa",
@@ -34,12 +34,13 @@ export const offices: Office[] = [
     landmark: "Near Mall De Goa",
     mapsHref: mapsSearch("Nova Cidade Complex, Alto Porvorim, Goa 403521"),
   },
-  // {
-  //   city: "Mumbai",
-  //   label: "Mumbai office",
-  //   address: ["<line 1>", "<line 2>", "Mumbai <PIN>"],
-  //   mapsHref: mapsSearch("<full address>"),
-  // },
+  // Street address not supplied yet (Dec 2026). Fill in `address` and add
+  // `mapsHref: mapsSearch("<full address>")` once Nayan confirms it.
+  {
+    city: "Mumbai",
+    label: "Mumbai office",
+    address: [],
+  },
 ];
 
 export const site = {
@@ -66,7 +67,6 @@ export const site = {
 export const nav = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Sectors", href: "/sectors" },
   { label: "Projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ];
@@ -79,14 +79,14 @@ export const hero = {
   four: {
     caption: "Rethinking structural engineering",
     lines: ["Structuring", "the future."],
-    body: "Structural engineers working alongside architects and builders, from the first concept to the last drawing.",
+    body: "Structural engineers working alongside architects and developers, from the first concept to the last drawing.",
   },
 };
 
 export const about = {
   eyebrow: "Who we are",
   statement:
-    "We are structural engineers who work with architects and builders on the structure of their buildings. We design, detail and check it, from the first concept to the construction documents.",
+    "We are structural engineers who work with architects and developers on the structure of their buildings. We design, detail and check it, from the first concept to the construction documents.",
   pillars: [
     {
       title: "Explore",
@@ -110,10 +110,61 @@ export const about = {
   image: { src: "/images/verla.jpeg", alt: "Formscape engineers checking slab reinforcement on site" },
 };
 
-// The home page "What we do" scene shows eight services.
-export const services = serviceList
-  .filter((x) => x.home)
-  .map((x) => ({ slug: x.slug, title: x.title, body: x.summary }));
+// Design and cost optimisation: the practice's main strength (client feedback,
+// Dec 2026). Shown on the home page straight after the Explore / Transform /
+// Elevate cards, and on the About and Services pages.
+export const optimisation = {
+  eyebrow: "Our strength · Design + cost optimisation",
+  title: ["We optimise the", "architect's plan", "before it is built."],
+  intro:
+    "Before any member is sized, our founders and senior engineers go through the architect's plans and look for the most efficient structure that serves the design. It takes time, and it is the most important part of a building. It is also why most clients come to us.",
+  points: [
+    {
+      title: "Fewer columns, more open space",
+      body: "We rework the grid and the beam layout so columns can be dropped or moved, giving you more open, usable floor area.",
+    },
+    {
+      title: "Columns, beams and walls",
+      body: "Every element is reviewed: column sizes and positions, beam depths and spans, and which walls are asked to carry load.",
+    },
+    {
+      title: "A lower structural cost",
+      body: "Leaner sections and a better system mean less concrete and steel. Structure is a large share of what a building costs, so the saving is real.",
+    },
+  ],
+  experience: {
+    value: "15+",
+    label: "years of experience",
+    body: "Our suggestions come from experience. When you sign us on, you get 15+ years of structural knowledge applied to your plans.",
+  },
+  // Placeholder until Nayan shares optimisation before/after images. Cropped to
+  // the top of the sheet so the title block (old practice name) never shows.
+  image: { src: "/images/drawings/structural-1.jpg", alt: "Roof plan, mezzanine plan and steel frame sections from a Formscape general arrangement drawing" },
+};
+
+// The home page "What we do" scene.
+export const services = [
+  {
+    title: "RCC Structures",
+    body: "Structural design in reinforced concrete for villas, housing, commercial and institutional buildings, to IS 456.",
+  },
+  {
+    title: "Steel Structures",
+    body: "Portal frames, trusses and steel roofs designed for strength, durability and economy, to IS 800.",
+  },
+  {
+    title: "Long-Span Structures",
+    body: "Our forte. Clear spans for showrooms, factories, sheds and roofs, with no columns in the way.",
+  },
+  {
+    title: "RCC + Steel",
+    body: "The best of both worlds: concrete where it performs best, steel where it saves weight and time.",
+  },
+  {
+    title: "Value Engineering",
+    body: "The same safety and performance at a lower cost, by comparing systems and optimising every member.",
+  },
+];
 
 export const sectors = [
   "Villas",

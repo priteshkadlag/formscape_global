@@ -7,6 +7,11 @@
 // each merge is noted in `note` so the client can confirm it.
 //
 // `published: false` hides a project everywhere (listing, detail page, sitemap).
+//
+// Final vs construction photos: when Nayan sends the "Final" and "Construction"
+// sets, add them to the project folder and list the construction-stage photo
+// numbers in `construction` (e.g. [6, 7, 8]). The project page then shows two
+// galleries, "Completed" and "During construction". Without it, one gallery.
 
 import type { SectorSlug } from "./sectors";
 
@@ -21,10 +26,20 @@ export type Project = {
   sectors: SectorSlug[];
   /** One or two sentences. Facts only: no figures the client has not supplied. */
   summary: string;
+  /** Longer write-up under the lead statement on the project page. */
+  description?: string[];
+  /** One standout fact for the callout box. Defaults to the span or height spec. */
+  highlight?: string;
+  /** e.g. "Completed in 2023" or "Under construction". */
+  status?: string;
+  /** Slugs from services.ts, listed as "Services provided by Formscape". */
+  services?: string[];
   scope?: string;
   specs?: Spec[];
   /** Number of photos in the project's image folder. */
   photos: number;
+  /** Photo numbers (1-based) that show the project under construction. */
+  construction?: number[];
   /** Alt text for the cover photo (01.jpg). */
   alt: string;
   /** Renders, not site photos. */
@@ -477,6 +492,16 @@ export function projectPhotos(p: Project) {
       alt: i === 0 ? p.alt : `${p.name}, ${p.renders && i < p.photos - 1 ? "render" : "photo"} ${i + 1}`,
     };
   });
+}
+
+/** Photos split into the finished project and the construction stage. */
+export function projectPhotoSets(p: Project) {
+  const all = projectPhotos(p);
+  const during = new Set(p.construction ?? []);
+  return {
+    final: all.filter((_, i) => !during.has(i + 1)),
+    construction: all.filter((_, i) => during.has(i + 1)),
+  };
 }
 
 export function projectCover(p: Project) {

@@ -5,7 +5,7 @@
 // here until the client confirms it.
 
 export const story = [
-  "Formscape Global is a structural engineering practice in Alto Porvorim, Goa. Our engineers work closely with architects and builders to turn a design into a structure that is safe, efficient and buildable.",
+  "Formscape Global is a structural engineering practice in Alto Porvorim, Goa. Our engineers work closely with architects and developers to turn a design into a structure that is safe, efficient and buildable.",
   "The practice started small and grew by working for clients in Goa, Maharashtra and Gujarat. Today it designs for developers, architects, industrial companies and hotels across the country.",
 ];
 
@@ -83,29 +83,29 @@ export const testimonials = [
 // Client list supplied by the client ("Formscape Client" sheet, 22 Nov 2026).
 // Individuals are left out. `logo: null` renders the name as text (no usable
 // logo yet). `light: true` marks white logos, which are darkened on the page.
-export type ClientGroup = "Developers & builders" | "Industry" | "Hospitality" | "Architects";
+export type ClientGroup = "Developers" | "Industry" | "Hospitality" | "Architects";
 
 export type Client = { name: string; group: ClientGroup; logo: string | null; light?: boolean };
 
 const L = "/images/logos/clients/";
 
 export const clients: Client[] = [
-  { name: "Isprava", group: "Developers & builders", logo: `${L}isprava.png` },
-  { name: "Vianaar", group: "Developers & builders", logo: null },
-  { name: "MVR Seaview Homes", group: "Developers & builders", logo: `${L}mvr-seaview-homes.png` },
-  { name: "M. Venkata Rao Infra Projects", group: "Developers & builders", logo: `${L}mvr-infra.png` },
-  { name: "Mohidin Properties & Holdings", group: "Developers & builders", logo: `${L}mohidin.png` },
-  { name: "Rajdeep Builders", group: "Developers & builders", logo: "/images/logos/rajdeep-builders.png" },
-  { name: "Hindustan Developers", group: "Developers & builders", logo: `${L}hindustan-developers.png` },
-  { name: "Jai Bhuvan Group", group: "Developers & builders", logo: `${L}jai-bhuvan.png` },
-  { name: "Edcon Developers", group: "Developers & builders", logo: `${L}edcon.png` },
-  { name: "Anand Bose Constructions", group: "Developers & builders", logo: `${L}anand-bose.png` },
-  { name: "Equiknox", group: "Developers & builders", logo: `${L}equiknox.png`, light: true },
-  { name: "Beera Homes", group: "Developers & builders", logo: `${L}beera-homes.png` },
-  { name: "Ashmaki Homes", group: "Developers & builders", logo: `${L}ashmaki-homes.png`, light: true },
-  { name: "Zedpoint Homes", group: "Developers & builders", logo: null },
-  { name: "Goa Housing Board", group: "Developers & builders", logo: `${L}goa-housing-board.png` },
-  { name: "JMJ Group", group: "Developers & builders", logo: null },
+  { name: "Isprava", group: "Developers", logo: `${L}isprava.png` },
+  { name: "Vianaar", group: "Developers", logo: null },
+  { name: "MVR Seaview Homes", group: "Developers", logo: `${L}mvr-seaview-homes.png` },
+  { name: "M. Venkata Rao Infra Projects", group: "Developers", logo: `${L}mvr-infra.png` },
+  { name: "Mohidin Properties & Holdings", group: "Developers", logo: `${L}mohidin.png` },
+  { name: "Rajdeep Builders", group: "Developers", logo: "/images/logos/rajdeep-builders.png" },
+  { name: "Hindustan Developers", group: "Developers", logo: `${L}hindustan-developers.png` },
+  { name: "Jai Bhuvan Group", group: "Developers", logo: `${L}jai-bhuvan.png` },
+  { name: "Edcon Developers", group: "Developers", logo: `${L}edcon.png` },
+  { name: "Anand Bose Constructions", group: "Developers", logo: `${L}anand-bose.png` },
+  { name: "Equiknox", group: "Developers", logo: `${L}equiknox.png`, light: true },
+  { name: "Beera Homes", group: "Developers", logo: `${L}beera-homes.png` },
+  { name: "Ashmaki Homes", group: "Developers", logo: `${L}ashmaki-homes.png`, light: true },
+  { name: "Zedpoint Homes", group: "Developers", logo: null },
+  { name: "Goa Housing Board", group: "Developers", logo: `${L}goa-housing-board.png` },
+  { name: "JMJ Group", group: "Developers", logo: null },
   { name: "Pai Kane Group", group: "Industry", logo: `${L}pai-kane.png` },
   { name: "Siemens", group: "Industry", logo: "/images/logos/siemens.png" },
   { name: "Molbio Diagnostics", group: "Industry", logo: `${L}molbio.png`, light: true },
@@ -134,7 +134,7 @@ export const clients: Client[] = [
   { name: "Vallari Homes", group: "Architects", logo: `${L}vallari-homes.png` },
 ];
 
-export const clientGroups: ClientGroup[] = ["Developers & builders", "Industry", "Hospitality", "Architects"];
+export const clientGroups: ClientGroup[] = ["Developers", "Industry", "Hospitality", "Architects"];
 
 export const affiliations = [
   { name: "Association of Consulting Civil Engineers (India)", logo: "/images/logos/acce.png" },

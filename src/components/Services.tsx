@@ -5,8 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
 import { sectors, services } from "@/content/site";
 
-// One backdrop for every two services.
-const backdrops = ["/images/fab.jpg", "/images/wada.jpg", "/images/banda.jpeg", "/images/serraulim.jpeg"];
+// One backdrop per item, in the same order as `services` in content/site.ts.
+const backdrops = [
+  "/images/wada.jpg",
+  "/images/fab.jpg",
+  "/images/banda.jpeg",
+  "/images/sd.jpeg",
+  "/images/serraulim.jpeg",
+];
 
 export default function Services() {
   const scene = useRef<HTMLDivElement>(null);
@@ -21,7 +27,7 @@ export default function Services() {
       ScrollTrigger.create({
         trigger: el,
         start: "top top",
-        end: "+=320%",
+        end: `+=${services.length * 45}%`,
         pin: true,
         onUpdate: (self) => {
           const i = Math.min(services.length - 1, Math.floor(self.progress * services.length));
@@ -32,7 +38,7 @@ export default function Services() {
     return () => mm.revert();
   }, []);
 
-  const backdrop = Math.floor(active / 2);
+  const backdrop = active % backdrops.length;
 
   return (
     <section id="services" className="bg-ink text-cream">

@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
       { source: "/faq", destination: "/contact", permanent: true },
       { source: "/coming-soon-page", destination: "/", permanent: true },
       { source: "/working-environment", destination: "/about", permanent: true },
+      // Sector pages were removed (client feedback, Dec 2026); projects can still be filtered by sector.
+      { source: "/sectors", destination: "/projects", permanent: true },
+      { source: "/sectors/:slug", destination: "/projects", permanent: true },
       { source: "/wp-content/uploads/2024/09/Formscape-Global-Company-Profile.pdf", destination: "/downloads/formscape-global-company-profile.pdf", permanent: true },
     ];
   },
