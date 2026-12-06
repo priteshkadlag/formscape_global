@@ -38,18 +38,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const projectSectors = sectors.filter((s) => project.sectors.includes(s.slug));
   const provided = services.filter((s) => project.services?.includes(s.slug));
+
+  // The callout: an explicit highlight, otherwise the project's headline dimension
+  // (which then moves out of the details list so it isn't shown twice).
+  const keySpec = project.highlight ? undefined : project.specs?.find((s) => /span|height/i.test(s.label));
+  const highlight = project.highlight ?? (keySpec && `${keySpec.label}: ${keySpec.value}.`);
+
   const details = [
     project.client && { label: "Client", value: project.client },
     project.architect && { label: "Architect", value: project.architect },
     { label: "Location", value: project.location },
     project.status && { label: "Status", value: project.status },
     project.scope && { label: "Scope", value: project.scope },
-    ...(project.specs ?? []),
+    ...(project.specs ?? []).filter((s) => s !== keySpec),
   ].filter(Boolean) as { label: string; value: string }[];
-
-  // The callout: an explicit highlight, otherwise the project's headline dimension.
-  const keySpec = project.specs?.find((s) => /span|height/i.test(s.label));
-  const highlight = project.highlight ?? (keySpec && `${keySpec.label}: ${keySpec.value}.`);
 
   const { final, construction } = projectPhotoSets(project);
 

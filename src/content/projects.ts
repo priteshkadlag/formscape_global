@@ -83,6 +83,7 @@ const all: Project[] = [
       { label: "Connections", value: "Bolted / welded" },
     ],
     photos: 9,
+    construction: [2, 3, 4, 5, 6, 7],
     alt: "Finished brewery building at Bicholim with a glazed steel-framed facade",
     featured: true,
     published: true,
