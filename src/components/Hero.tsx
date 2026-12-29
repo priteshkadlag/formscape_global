@@ -1,283 +1,103 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { gsap } from "@/lib/gsap";
 import { hero } from "@/content/site";
 
-// The hero is a film: 216 frames in /public/seq/hero, drawn to a canvas and
-// scrubbed forwards and backwards by scroll position. Replace the frames to
-// change the film; keep the numbering (0001.webp ...) and update FRAMES.
-const FRAMES = 216;
-// The film opens a little after the first frame, once the sun has cleared the horizon.
-const FIRST = 16;
-const frameSrc = (n: number) => `/seq/hero/${String(n).padStart(4, "0")}.webp`;
-// Frames that must be ready before the preloader lifts.
-const NEEDED = 36;
-
-const display = "font-bold leading-[0.96] tracking-[-0.035em]";
-const caption =
-  "mb-5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-lime sm:text-xs sm:tracking-[0.3em]";
-// Each headline line sits in a mask and slides up into it, then up out of it.
-const mask = "-mb-[0.14em] block overflow-hidden pb-[0.14em]";
-
+// The first screen has to explain the business in a few seconds (client
+// feedback, Dec 2026): who we are, what we do, proof, and one clear action.
+// Everything is server-rendered and visible at once, with no intro animation.
 export default function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const readout = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = root.current;
-    const cv = canvas.current;
-    const c2d = cv?.getContext("2d");
-    if (!el || !cv || !c2d) return;
-
-    const q = gsap.utils.selector(el);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.innerWidth < 768;
-
-    // Phones load every second frame; reduced motion loads a single still.
-    const numbers: number[] = [];
-    if (reduce) numbers.push(170);
-    else for (let n = FIRST; n <= FRAMES; n += small ? 2 : 1) numbers.push(n);
-    const images: HTMLImageElement[] = new Array(numbers.length);
-    const last = numbers.length - 1;
-    let target = 0;
-    let cancelled = false;
-
-    const ready = (i: number) => images[i] && images[i].complete && images[i].naturalWidth > 0;
-
-    const draw = () => {
-      // Use the wanted frame, or the nearest earlier one that has arrived.
-      let i = target;
-      while (i >= 0 && !ready(i)) i--;
-      if (i < 0) return;
-      const img = images[i];
-      const scale = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
-      const w = img.naturalWidth * scale;
-      const h = img.naturalHeight * scale;
-      // Portrait screens keep the left-of-centre subject in view.
-      const focus = cv.width < cv.height ? 0.36 : 0.5;
-      c2d.drawImage(img, (cv.width - w) * focus, (cv.height - h) / 2, w, h);
-      if (readout.current) readout.current.textContent = String(numbers[i]).padStart(4, "0");
-    };
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      cv.width = Math.round(cv.clientWidth * dpr);
-      cv.height = Math.round(cv.clientHeight * dpr);
-      draw();
-    };
-
-    // Load frames in order, a few at a time, and report progress to the preloader.
-    let next = 0;
-    let loaded = 0;
-    const need = Math.min(numbers.length, NEEDED);
-    const report = () =>
-      window.dispatchEvent(new CustomEvent("fs:progress", { detail: Math.min(1, loaded / need) }));
-    const pump = () => {
-      if (cancelled || next > last) return;
-      const i = next++;
-      const img = new Image();
-      img.decoding = "async";
-      const settle = () => {
-        loaded++;
-        report();
-        if (i <= target) draw();
-        pump();
-      };
-      img.onload = settle;
-      img.onerror = settle;
-      img.src = frameSrc(numbers[i]);
-      images[i] = img;
-    };
-    for (let k = 0; k < 6; k++) pump();
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    const ctx = gsap.context(() => {
-      if (reduce) {
-        gsap.set(q("[data-beat='1']"), { display: "none" });
-        gsap.set(q("[data-beat='4']"), { autoAlpha: 1 });
-        return;
-      }
-
-      const beatEl = (n: number) => q(`[data-beat='${n}']`);
-      const lines = (n: number) => q(`[data-beat='${n}'] [data-l]`);
-      const extras = (n: number) => q(`[data-beat='${n}'] [data-x]`);
-      gsap.set(lines(1), { yPercent: 130 });
-      gsap.set(extras(1), { autoAlpha: 0 });
-
-      // Opening: the letterbox bars open and the first line comes into focus.
-      let started = false;
-      const start = () => {
-        if (started) return;
-        started = true;
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .to(q("[data-bar]"), { scaleY: 0, duration: 1.6, ease: "power3.inOut" }, 0)
-          .fromTo(cv, { scale: 1.18 }, { scale: 1, duration: 2.6, ease: "power2.out" }, 0)
-          .to(lines(1), { yPercent: 0, duration: 1.3, stagger: 0.12, ease: "power4.out" }, 0.5)
-          .to(extras(1), { autoAlpha: 1, duration: 1 }, 0.9)
-          .from(q("[data-chrome]"), { autoAlpha: 0, duration: 1 }, 1.2);
-      };
-      if (document.documentElement.dataset.loaded) start();
-      else window.addEventListener("fs:loaded", start, { once: true });
-
-      // Scroll: scrub the film and bring each line in and out of focus.
-      const film = { f: 0 };
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=520%", pin: true, scrub: 0.9 },
-      });
-      const show = (n: number, at: number) => {
-        tl.set(beatEl(n), { autoAlpha: 1 }, at)
-          .fromTo(lines(n), { yPercent: 130 }, { yPercent: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, at)
-          .fromTo(extras(n), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" }, at + 0.25);
-      };
-      const hide = (n: number, at: number) => {
-        tl.to(lines(n), { yPercent: -130, duration: 0.7, stagger: 0.08, ease: "power3.in" }, at)
-          .to(extras(n), { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, at)
-          .set(beatEl(n), { autoAlpha: 0 }, at + 0.95);
-      };
-
-      tl.to(
-        film,
-        {
-          f: 1,
-          duration: 10,
-          ease: "none",
-          onUpdate: () => {
-            const i = Math.round(film.f * last);
-            if (i !== target) {
-              target = i;
-              draw();
-            }
-          },
-        },
-        0,
-      )
-        .fromTo(q("[data-progress]"), { scaleX: 0 }, { scaleX: 1, duration: 10, ease: "none" }, 0)
-        .to(q("[data-cue]"), { autoAlpha: 0, duration: 0.5 }, 0.2);
-      hide(1, 1.2);
-      show(2, 2.3);
-      hide(2, 3.8);
-      show(3, 5.0);
-      hide(3, 6.5);
-      show(4, 8.0);
-      tl.to({}, { duration: 0.9 }, 10);
-    }, el);
-
-    return () => {
-      cancelled = true;
-      ctx.revert();
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  const beat = "invisible absolute inset-0 flex flex-col justify-end px-5 pb-24 opacity-0 md:px-10 md:pb-28";
-
+  const [main, ...rest] = hero.photos;
   return (
-    <section ref={root} id="top" className="relative h-svh min-h-[620px] overflow-hidden bg-black text-cream">
-      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-cream">
+      {/* Phones: one photo behind the text */}
+      <div className="absolute inset-0 lg:hidden" aria-hidden="true">
+        <Image src={hero.mobilePhoto} alt="" fill loading="eager" sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 to-ink/70" />
+      </div>
+      <div className="blueprint absolute inset-0" aria-hidden="true" />
 
-      {/* Grade: tint, darker lower-left for the titles, lens vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-ink/10" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/90 via-ink/25 to-transparent" />
-      <div className="vignette pointer-events-none absolute inset-0" />
-
-      {/* Letterbox bars that open at the start */}
-      <div data-bar className="pointer-events-none absolute inset-x-0 top-0 h-[14svh] origin-top bg-black" />
-      <div data-bar className="pointer-events-none absolute inset-x-0 bottom-0 h-[14svh] origin-bottom bg-black" />
-
-      <div className="pointer-events-none absolute inset-0 mx-auto max-w-[1600px]">
-        <div data-beat="1" className={beat} style={{ visibility: "visible", opacity: 1 }}>
-          <p data-x className={caption}>{hero.caption}</p>
-          <p className={`text-[clamp(2.8rem,8.4vw,8.5rem)] ${display}`}>
-            {hero.one.map((line) => (
-              <span key={line} className={mask}>
-                <span data-l className="block">
-                  {line}
-                </span>
-              </span>
-            ))}
+      <div className="relative flex flex-1 items-center lg:pr-[46vw]">
+        <div className="w-full px-5 pb-5 pt-19 md:px-10 md:pb-10 md:pt-28 lg:pb-6 lg:pl-[max(2.5rem,calc((100vw-1600px)/2+2.5rem))] lg:pr-6 lg:pt-22">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-lime sm:text-xs sm:tracking-[0.24em]">
+            {hero.eyebrow}
           </p>
-        </div>
-
-        <div data-beat="2" className={beat}>
-          <p className={`text-[clamp(2.8rem,8.4vw,8.5rem)] ${display}`}>
-            {hero.two.map((line, i) => (
-              <span key={line} className={mask}>
-                <span data-l className={`block ${i === hero.two.length - 1 ? "text-lime" : ""}`}>
-                  {line}
-                </span>
-              </span>
-            ))}
-          </p>
-        </div>
-
-        <div data-beat="3" className={beat}>
-          <p className={`text-[clamp(2.8rem,8.4vw,8.5rem)] ${display}`}>
-            {hero.three.map((line, i) => (
-              <span key={line} className={mask}>
-                <span data-l className={`block ${i === hero.three.length - 1 ? "text-lime" : ""}`}>
-                  {line}
-                </span>
-              </span>
-            ))}
-          </p>
-        </div>
-
-        <div data-beat="4" className={beat}>
-          <p data-x className={caption}>{hero.four.caption}</p>
-          <h1 className={`text-[clamp(3rem,9.5vw,9.5rem)] ${display}`}>
-            <span className="sr-only">Formscape Global, structural engineers in Goa: </span>
-            {hero.four.lines.map((line) => (
-              <span key={line} className={mask}>
-                <span data-l className="block">
-                  {line}
-                </span>
-              </span>
-            ))}
+          <h1 className="mt-4 text-[clamp(2.3rem,min(5.2vw,9.2svh),5.5rem)] font-bold leading-[1] tracking-[-0.035em] md:mt-5">
+            {hero.title[0]} <span className="text-lime">{hero.title[1]}</span>
           </h1>
-          <p data-x className="mt-6 max-w-md text-base leading-relaxed text-cream/80 md:text-lg">
-            {hero.four.body}
-          </p>
-          <div data-x className="pointer-events-auto mt-8 flex flex-wrap gap-3">
+          <p className="mt-3 max-w-xl text-[0.92rem] leading-normal text-cream/85 md:mt-6 md:text-lg md:leading-relaxed lg:mt-5">{hero.body}</p>
+
+          <ul aria-label="Main services" className="mt-4 flex flex-wrap gap-2 md:mt-6 lg:mt-5 lg:gap-1.5">
+            {hero.services.map((s) => (
+              <li key={s.label} className={s.wide ? "max-sm:hidden" : undefined}>
+                <Link
+                  href={s.href}
+                  className="flex min-h-8 items-center border border-cream/35 px-2.5 text-[0.8rem] font-semibold transition-colors duration-300 hover:border-lime hover:text-lime md:min-h-9 md:px-3 md:text-sm lg:px-2.5 lg:text-[0.82rem] 2xl:px-3 2xl:text-sm"
+                >
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap gap-3 md:mt-8 lg:mt-6">
             <Link
               href="/contact"
-              className="flex h-13 items-center bg-lime px-7 font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5"
+              className="flex h-12 items-center bg-lime px-6 font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 md:h-13 md:px-7"
             >
               Discuss your project
             </Link>
             <Link
               href="/projects"
-              className="flex h-13 items-center border border-cream/50 px-7 font-semibold transition-colors duration-300 hover:bg-cream hover:text-ink"
+              className="hidden h-12 items-center border border-cream/50 sm:flex px-6 font-semibold transition-colors duration-300 hover:bg-cream hover:text-ink md:h-13 md:px-7"
             >
-              Explore our work
+              See our work
             </Link>
           </div>
         </div>
-
-        {/* Film chrome: scroll cue, frame counter, progress line */}
-        <div data-chrome className="absolute inset-x-5 bottom-6 md:inset-x-10">
-          <div className="flex items-end justify-between font-mono text-[0.7rem] uppercase tracking-[0.3em] text-cream/70">
-            <span data-cue className="flex items-center gap-3">
-              <span className="scroll-cue relative block h-8 w-px overflow-hidden bg-cream/25" />
-              Scroll to explore
-            </span>
-            <span aria-hidden="true">
-              <span ref={readout} className="text-lime">
-                0001
-              </span>{" "}
-              / {String(FRAMES).padStart(4, "0")}
-            </span>
-          </div>
-          <div className="mt-3 h-px bg-cream/20">
-            <div data-progress className="h-px origin-left scale-x-0 bg-lime" />
-          </div>
-        </div>
       </div>
+
+      {/* Desktop: our own projects, cut along the slant of the logo */}
+      <div className="absolute inset-y-0 right-0 hidden w-[46vw] grid-cols-2 grid-rows-[3fr_2fr] gap-1.5 bg-ink [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)] lg:grid lg:bottom-24">
+        {[main, ...rest].map((p, i) => (
+          <Link key={p.href} href={p.href} className={`group relative overflow-hidden ${i === 0 ? "col-span-2" : ""}`}>
+            <Image
+              src={p.src}
+              alt={p.alt}
+              fill
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : "auto"}
+              sizes={i === 0 ? "46vw" : "23vw"}
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <span
+              className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent pb-3 pt-10 text-sm font-semibold ${
+                i === 2 ? "pl-4" : "pl-[9%]"
+              } pr-4`}
+            >
+              {p.caption}
+            </span>
+          </Link>
+        ))}
+        {/* Keeps the header readable over bright photos */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/85 to-transparent" />
+      </div>
+
+      <dl
+        aria-label="Track record"
+        className="relative grid grid-cols-3 bg-lime text-ink lg:h-24 lg:grid-cols-[repeat(3,1fr)_1.3fr]"
+      >
+        {hero.stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`flex flex-col-reverse justify-end px-3 py-3 sm:px-5 md:py-5 lg:justify-center lg:px-10 lg:py-0 ${
+              i > 0 ? "border-l border-ink/20" : "lg:pl-[max(2.5rem,calc((100vw-1600px)/2+2.5rem))]"
+            } ${i === 3 ? "max-lg:hidden" : ""}`}
+          >
+            <dt className="mt-1 text-xs font-medium leading-tight sm:text-sm">{s.label}</dt>
+            <dd className="whitespace-nowrap text-[1.45rem] font-bold leading-none tracking-[-0.03em] sm:text-4xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -183,3 +183,39 @@ body {
     animation: none;
   }
 }
+
+/* Preloader: logo built by 0.95s, seam struck by 1.2s, halves parted by 1.7s */
+/* Hidden by an inline style in Preloader.tsx, hence the !important below */
+#preloader {
+  pointer-events: none;
+}
+
+#preloader[data-play] {
+  display: block !important;
+  animation: pre-end 1.7s linear both;
+}
+
+.pre-column { animation: pre-rise 0.35s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both; }
+.pre-beam { animation: pre-extend 0.3s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both; }
+.pre-whole { animation: pre-show 0.01s linear 0.65s both; }
+.pre-panel { animation: pre-place 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
+.pre-name { animation: pre-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+.pre-logo { animation: pre-hide 0.2s ease-in 1.05s both; }
+.pre-seam { animation: pre-strike 0.25s cubic-bezier(0.65, 0, 0.35, 1) 0.95s both, pre-hide 0.2s linear 1.2s forwards; }
+.pre-top { animation: pre-part-up 0.5s cubic-bezier(0.76, 0, 0.24, 1) 1.2s both; }
+.pre-bottom { animation: pre-part-down 0.5s cubic-bezier(0.76, 0, 0.24, 1) 1.2s both; }
+
+@keyframes pre-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes pre-extend { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes pre-strike { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes pre-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pre-hide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pre-place { from { opacity: 0; transform: translate(70px, -35.5px); } to { opacity: 1; transform: none; } }
+@keyframes pre-reveal { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes pre-part-up { to { transform: translateY(-100%); } }
+@keyframes pre-part-down { to { transform: translateY(100%); } }
+@keyframes pre-end { 0%, 99.9% { visibility: visible; } 100% { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #preloader[data-play] { display: none !important; }
+}

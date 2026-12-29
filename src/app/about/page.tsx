@@ -11,7 +11,7 @@ import { affiliations, companyProfile, directors, pillars, story, values, whyCho
 import { projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 import { services } from "@/content/services";
-import { offices } from "@/content/site";
+import { offices, track } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "About Us: Structural Engineers in Goa",
@@ -81,7 +81,7 @@ export default function AboutPage() {
               ["Directors", directors.map((d) => `${d.name} (${d.role})`).join(", ")],
               ["Services", services.map((x) => x.title).join(", ")],
               ["Sectors", sectors.map((x) => x.name).join(", ")],
-              ["Projects", `${projects.length} in Goa, Maharashtra and Andhra Pradesh`],
+              ["Projects", `${track.completed} completed; ${projects.length} shown on this site`],
               ["States served", "Goa, Maharashtra, Gujarat, Andhra Pradesh"],
               ["Design codes", "IS 456, IS 800, IS 3370, IS 2974"],
               ["Affiliations", affiliations.map((a) => a.name).join(", ")],

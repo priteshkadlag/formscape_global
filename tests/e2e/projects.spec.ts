@@ -41,7 +41,15 @@ test("a project with a case study shows it", async ({ page }) => {
     await expect(study.getByRole("heading", { name: title })).toBeVisible();
   }
   await page.goto("/projects/isprava-alvora");
-  await expect(page.getByText("Case study", { exact: true })).toHaveCount(0);
+  await expect(page.locator("#case-study")).toHaveCount(0);
+});
+
+test("case studies filter lists only projects with a case study", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("button", { name: /^Case studies/ }).click();
+  const grid = page.getByRole("list", { name: "Projects" });
+  await expect(grid.getByRole("listitem")).toHaveCount(projects.filter((p) => p.caseStudy).length);
+  await expect(grid.getByRole("link", { name: /Warehouse, Insuli/ })).toBeVisible();
 });
 
 test("every project has its photos on disk", async () => {

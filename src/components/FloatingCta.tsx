@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 // Persistent "Discuss your project" + WhatsApp buttons (roadmap task 13).
@@ -9,10 +10,20 @@ import { site } from "@/content/site";
 export default function FloatingCta() {
   const pathname = usePathname();
   const onContact = pathname === "/contact";
+  // The home page's first screen has its own call to action, so these wait
+  // until the visitor scrolls and don't cover the figures on a phone.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.5);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+  const hidden = pathname === "/" && !scrolled;
   const waText = encodeURIComponent("Hello Formscape Global, I'd like to discuss a project.");
 
   return (
-    <div data-testid="floating-cta" className="pointer-events-none fixed bottom-4 right-4 z-40 flex items-center gap-3 md:bottom-6 md:right-6">
+    <div data-testid="floating-cta" className={`pointer-events-none fixed bottom-4 right-4 z-40 flex items-center gap-3 transition-[opacity,visibility] duration-300 md:bottom-6 md:right-6 ${hidden ? "invisible opacity-0" : ""}`}>
       {!onContact && (
         <Link
           href="/contact"

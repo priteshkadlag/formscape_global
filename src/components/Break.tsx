@@ -54,7 +54,7 @@ export default function Break() {
           data-footage
           className="absolute inset-0 h-full w-full object-cover"
           src="/video/site.mp4"
-          poster="/_next/image?url=%2Fimages%2Fmvr.jpg&w=1920&q=75"
+          poster="/_next/image?url=%2Fimages%2Fsd.jpeg&w=1920&q=75"
           muted
           loop
           playsInline

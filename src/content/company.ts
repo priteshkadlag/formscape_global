@@ -189,14 +189,31 @@ export const companyProfile = "/downloads/formscape-global-company-profile.pdf";
 // Questions people ask before hiring a structural engineer. Shown on
 // /services with FAQPage structured data, so search and AI answer engines can
 // quote them. Every answer uses facts stated elsewhere on the site.
+// The client's updated FAQ document has not been received yet (29 Dec 2026).
 export const faqs = [
+  {
+    q: "How many projects has Formscape Global completed?",
+    a: "More than 75, covering about 2 million square feet. They include villas, resorts, showrooms, factories, warehouses and stack towers.",
+  },
+  {
+    q: "Can you reduce the structural cost of my building?",
+    a: "Often, yes. We review the architect's plans before sizing any member and look for a more efficient structure. On a 4,000 m² manufacturing unit at Banda this saved about ₹80 lakh, and on a warehouse at Insuli it saved 8,000 kg of steel.",
+  },
+  {
+    q: "How long a span can you design without columns?",
+    a: "The KIA Motors showroom at Verna has a 34 m clear span with no intermediate columns, using a steel portal frame with tubular roof trusses. The right system for your building depends on the use, the loads and the depth available for the structure.",
+  },
+  {
+    q: "Can you strengthen or extend an existing building?",
+    a: "Yes. At King's Mansion in Candolim we retrofitted the existing buildings and added new concrete structures between them to create a 48-key resort. At Latambarcem Breweries we kept part of an old industrial building and retrofitted its roof.",
+  },
   {
     q: "What does a structural engineer do on a building project?",
     a: "A structural engineer designs the frame that carries the building's loads: foundations, columns, beams, slabs and roof. At Formscape Global we choose the structural system with the architect, analyse and design it in software, cross-check the results, and prepare the construction drawings.",
   },
   {
     q: "Where does Formscape Global work?",
-    a: "Our office is in Alto Porvorim, Goa. We have designed projects across Goa, at Banda in Maharashtra, in Gujarat, and at Visakhapatnam Port in Andhra Pradesh, and we work for clients across India.",
+    a: "We have offices in Alto Porvorim, Goa, and in Mumbai. We have designed projects across Goa, at Banda and Insuli in Maharashtra, in Gujarat, and at Visakhapatnam Port in Andhra Pradesh, and we work for clients across India.",
   },
   {
     q: "Which design codes do you follow?",

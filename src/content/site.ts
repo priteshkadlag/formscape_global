@@ -6,7 +6,7 @@
 // goes live.
 
 import { directors } from "./company";
-import { featuredProjects, projectCover, projects as projectList } from "./projects";
+import { featuredProjects, projectCover } from "./projects";
 import { sectors as sectorList } from "./sectors";
 
 export type Office = {
@@ -71,16 +71,96 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Track record. "75+ completed projects" and "2 million sq ft" are from the
+// client's company profile PDF; "15+ years" is from their Dec 2026 feedback.
+// Update these here when the client sends newer figures.
+export const track = { completed: "75+", years: "15+", area: "2 million" };
+
 export const hero = {
-  caption: "Formscape Global · Structural engineers",
-  one: ["Before a building", "stands,"],
-  two: ["someone proves", "it can."],
-  three: ["Every span", "and every load,", "accounted for."],
-  four: {
-    caption: "Rethinking structural engineering",
-    lines: ["Structuring", "the future."],
-    body: "Structural engineers working alongside architects and developers, from the first concept to the last drawing.",
-  },
+  eyebrow: "Structural engineers · Goa & Mumbai",
+  title: ["Strong structures that", "cost less to build."],
+  body: "Formscape Global designs the structure of villas, resorts, showrooms and factories. We work with architects and developers to cut columns, open up space and use less steel and concrete.",
+  services: [
+    { label: "RCC structures", href: "/services/concrete-structures" },
+    { label: "Steel & long-span", href: "/services/steel-structures" },
+    // `wide`: left out on phones, where space above the fold is tight.
+    { label: "RCC + steel", href: "/services/composite-structures", wide: true },
+    { label: "Value engineering", href: "/services/value-engineering" },
+    { label: "Proof checking", href: "/services/proof-checking" },
+  ],
+  mobilePhoto: "/images/projects/caculo-mall-roof-panaji/03.jpg",
+  photos: [
+    {
+      src: "/images/projects/isprava-mandrem/01.jpg",
+      alt: "Hillside villas at Mandrem with swimming pools raised above the slope",
+      caption: "Estates and villas, Mandrem",
+      href: "/projects/isprava-mandrem",
+    },
+    {
+      src: "/images/projects/caculo-mall-roof-panaji/03.jpg",
+      alt: "Long-span steel roof trusses over the Caculo Mall terrace",
+      caption: "Mall roof, Panaji",
+      href: "/projects/caculo-mall-roof-panaji",
+    },
+    {
+      src: "/images/projects/pai-kane-shed-8400-banda/01.jpg",
+      alt: "Completed 8,400 m² Pai Kane shed at Banda",
+      caption: "Factory, Banda",
+      href: "/projects/pai-kane-shed-8400-banda",
+    },
+  ],
+  stats: [
+    { value: track.completed, label: "Projects completed" },
+    { value: track.years, label: "Years of experience" },
+    { value: track.area, label: "Sq ft covered" },
+    { value: "₹80 lakh", label: "Saved on one factory at Banda" },
+  ],
+};
+
+// "In brief" section straight after the hero. The savings are the client's own
+// figures, from the case study pages of the company profile PDF.
+export const overview = {
+  who: "A structural engineering practice led by two engineers. We design the frame that holds a building up, and check that it uses no more material than it needs.",
+  columns: [
+    {
+      title: "What we do",
+      items: ["Structural design in RCC and steel", "Long-span and composite structures", "Proof checking", "Fabrication drawings"],
+    },
+    {
+      title: "What we offer",
+      items: ["Fewer columns, more open space", "Lower structural cost", "Drawings ready for site", "Support during construction"],
+    },
+    {
+      title: "Our expertise",
+      items: ["Column-free spans up to 34 m", "Sloping and difficult sites", "Retrofitting old buildings", "Towers for cyclonic wind"],
+    },
+  ],
+  impact: [
+    {
+      value: "₹80 lakh",
+      what: "saved on a manufacturing unit",
+      where: "Pai Kane Group, Banda: 4,000 m², from ₹8,000 down to ₹6,000 per m²",
+      href: "/services/value-engineering",
+    },
+    {
+      value: "8,000 kg",
+      what: "less steel in a warehouse",
+      where: "Yanni Infra Projects, Insuli: a saving of about ₹10 lakh",
+      href: "/projects/warehouse-insuli",
+    },
+    {
+      value: "₹5–7 lakh",
+      what: "saved on each villa",
+      where: "Isprava, Goa: repeated across 60 villas",
+      href: "/projects",
+    },
+    {
+      value: "34 m",
+      what: "span without a single column",
+      where: "KIA Motors showroom, Verna",
+      href: "/projects/kia-motors-showroom-verna",
+    },
+  ],
 };
 
 export const about = {
@@ -189,10 +269,10 @@ export const projects = featuredProjects.slice(0, 8).map((p) => ({
 }));
 
 export const numbers = [
-  { value: projectList.length, suffix: "", label: "Projects in the portfolio" },
-  { value: 30, suffix: " m", label: "Exhaust stack towers at Mopa Airport and Vizag Port" },
+  { value: 75, suffix: "+", label: "Projects completed" },
+  { value: 2, suffix: "M", label: "Square feet covered" },
   { value: 34, suffix: " m", label: "Column-free span at the KIA showroom, Verna" },
-  { value: 4, suffix: "", label: "States served: Goa, Maharashtra, Gujarat, Andhra Pradesh" },
+  { value: 30, suffix: " m", label: "Exhaust stack towers at Mopa Airport and Vizag Port" },
 ];
 
 export const team = directors.map((d) => ({ name: d.name, role: d.role, body: d.bio, photo: d.photo }));

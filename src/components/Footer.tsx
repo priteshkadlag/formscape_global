@@ -22,6 +22,7 @@ const columns = [
     links: [
       { label: "Services", href: "/services" },
       { label: "Design methodology", href: "/methodology" },
+      { label: "FAQ", href: "/services#faq" },
       { label: "Independent review", href: "/independent-review" },
     ],
   },

@@ -8,9 +8,10 @@ import ProjectCard from "./ProjectCard";
 // Sector filter over the full project list (brief task 9).
 export default function ProjectExplorer({ projects, sectors }: { projects: Project[]; sectors: Sector[] }) {
   const [active, setActive] = useState<string>("all");
-  const shown = active === "all" ? projects : projects.filter((p) => p.sectors.includes(active as Sector["slug"]));
+  const shown = active === "all" ? projects : active === "case-studies" ? projects.filter((p) => p.caseStudy) : projects.filter((p) => p.sectors.includes(active as Sector["slug"]));
   const options = [
     { slug: "all", label: "All projects", count: projects.length },
+    { slug: "case-studies", label: "Case studies", count: projects.filter((p) => p.caseStudy).length },
     ...sectors
       .map((s) => ({ slug: s.slug, label: s.short, count: projects.filter((p) => p.sectors.includes(s.slug)).length }))
       .filter((o) => o.count > 0),

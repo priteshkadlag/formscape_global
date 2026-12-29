@@ -285,6 +285,14 @@ const all: Project[] = [
       { label: "Height", value: "30 m" },
       { label: "Design loads", value: "Dead load, cyclonic wind" },
     ],
+    caseStudy: {
+      headline: "30 metres tall, designed for cyclonic wind.",
+      intro:
+        "The port sits on a cyclone-prone coast. The tower had to stay light while standing 30 m high in those winds.",
+      challenges: ["A height of 30 m", "Cyclonic wind loads", "A lightweight structure"],
+      solutions: ["High-strength tubular box sections"],
+      results: ["Fast, efficient construction", "The project was completed early"],
+    },
     photos: 2,
     alt: "30 m lattice exhaust stack tower at Visakhapatnam Port",
     featured: true,
@@ -477,13 +485,30 @@ const all: Project[] = [
     client: "Yanni Infra Projects Pvt. Ltd.",
     sectors: ["warehousing-logistics", "industrial-manufacturing"],
     summary:
-      "A steel-framed warehouse with a pitched truss roof and clear floor space inside.",
+      "A steel-framed warehouse with a 25 m clear span, designed to use as little steel as possible.",
+    scope: "Structural design",
+    specs: [
+      { label: "Area", value: "1,000 m²" },
+      { label: "Span", value: "25 m steel portal frame" },
+    ],
+    highlight: "8,000 kg of structural steel saved, worth about ₹10 lakh.",
+    caseStudy: {
+      headline: "25 metres clear, with less steel.",
+      intro:
+        "Yanni Infra Projects needed an economical warehouse with an open floor. The design brought the steel weight below that of a pre-engineered building.",
+      challenges: ["A 25 m span at a low cost", "Steel consumption to be kept to a minimum", "Site visits needed at the right time"],
+      solutions: [
+        "A 25 m portal frame at 27 kg of steel per m², against 35 kg per m² for a pre-engineered building",
+        "Regular site visits to settle issues before they held up the work",
+      ],
+      results: ["8,000 kg less structural steel", "A saving of about ₹10 lakh"],
+    },
     photos: 3,
     construction: [3],
     alt: "Completed warehouse at Insuli with blue cladding",
     featured: true,
     published: true,
-    note: "Confirm area and span.",
+    note: "Figures from the case study in the company profile PDF.",
   },
   {
     slug: "villas-parra",

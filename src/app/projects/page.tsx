@@ -5,6 +5,7 @@ import PageIntro from "@/components/PageIntro";
 import ProjectExplorer from "@/components/ProjectExplorer";
 import { projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
+import { track } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Structural Engineering Projects",
@@ -20,7 +21,7 @@ export default function ProjectsPage() {
       <PageIntro
         eyebrow="Our projects"
         title="Structures we have engineered."
-        body={`${projects.length} projects across Goa, Maharashtra and Andhra Pradesh, from private villas to industrial plants. Filter by sector to find work like yours.`}
+        body={`${track.completed} projects completed. Here are ${projects.length} of our projects across Goa, Maharashtra and Andhra Pradesh, from private villas to industrial plants.`}
         crumbs={[{ label: "Projects", href: "/projects" }]}
         image="/images/projects/caculo-mall-roof-panaji/01.jpg"
       />

@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       { source: "/completed-projects", destination: "/projects", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/get-in-touch", destination: "/contact", permanent: true },
-      { source: "/faq", destination: "/contact", permanent: true },
+      { source: "/faq", destination: "/services#faq", permanent: true },
       { source: "/coming-soon-page", destination: "/", permanent: true },
       { source: "/working-environment", destination: "/about", permanent: true },
       // Sector pages were removed (client feedback, Dec 2026); projects can still be filtered by sector.

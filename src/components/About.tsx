@@ -80,7 +80,7 @@ export default function About() {
               <rect width="1000" height="126" fill="var(--color-slate)" />
               <image
                 data-word-photo
-                href="/_next/image?url=%2Fimages%2Fmvr.jpg&w=1920&q=75"
+                href="/_next/image?url=%2Fimages%2Fsd.jpeg&w=1920&q=75"
                 x="0"
                 y="-300"
                 width="1000"

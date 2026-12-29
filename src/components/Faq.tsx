@@ -13,7 +13,7 @@ export default function Faq({ title = "Frequently asked questions" }: { title?: 
     })),
   };
   return (
-    <section className="bg-cream text-slate">
+    <section id="faq" className="scroll-mt-18 bg-cream text-slate">
       <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">FAQ</p>

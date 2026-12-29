@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import { ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
 import Optimisation from "@/components/Optimisation";
+import Overview from "@/components/Overview";
 import Preloader from "@/components/Preloader";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
@@ -24,10 +25,8 @@ export default function Home() {
   return (
     <>
       <Preloader />
-      <noscript>
-        <style>{"#preloader{display:none}"}</style>
-      </noscript>
       <Hero />
+      <Overview />
       <About />
       <Optimisation />
       <Services />

@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 const pages = [
-  { path: "/", heading: /Structuring/ },
+  { path: "/", heading: "Strong structures that cost less to build." },
   { path: "/about", heading: "We bring life to your designs." },
   { path: "/services", heading: "From concept to construction documents." },
   { path: "/services/steel-structures", heading: "Steel Structures" },

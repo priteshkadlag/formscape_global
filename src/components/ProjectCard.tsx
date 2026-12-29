@@ -21,6 +21,11 @@ export default function ProjectCard({ project, priority }: { project: Project; p
             {sector.short}
           </span>
         )}
+        {project.caseStudy && (
+          <span className="absolute bottom-3 left-3 bg-ink px-2.5 py-1 font-mono text-xs uppercase tracking-[0.14em] text-cream">
+            Case study
+          </span>
+        )}
       </div>
       <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight md:text-2xl">
         <span className="link-underline">{project.name}</span>
