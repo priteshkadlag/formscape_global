@@ -140,7 +140,7 @@ export const projects = featuredProjects.slice(0, 8).map((p) => ({
 export const numbers = [
   { value: projectList.length, suffix: "", label: "Projects in the portfolio" },
   { value: 30, suffix: " m", label: "Exhaust stack towers at Mopa Airport and Vizag Port" },
-  { value: 20, suffix: " m", label: "Clear-span steel portal frame at Banda" },
+  { value: 34, suffix: " m", label: "Column-free span at the KIA showroom, Verna" },
   { value: 4, suffix: "", label: "States served: Goa, Maharashtra, Gujarat, Andhra Pradesh" },
 ];
 

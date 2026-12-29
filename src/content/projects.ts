@@ -1,5 +1,5 @@
 // Project portfolio. Sources: the project list on formscapeglobal.com and the
-// client's "Project Photos" Drive folder (Nov 2026). Photos live in
+// client's "Project Photos" Drive folder (Nov 2026, updated 29 Dec 2026). Photos live in
 // /public/images/projects/<slug>/01.jpg, 02.jpg, ... (01 is the cover).
 //
 // Several entries on the old site described the same job under two names
@@ -7,10 +7,21 @@
 // each merge is noted in `note` so the client can confirm it.
 //
 // `published: false` hides a project everywhere (listing, detail page, sitemap).
+// Projects with a single photo and no specs or scope are hidden until the client
+// supplies more (29 Dec 2026).
 
 import type { SectorSlug } from "./sectors";
 
 export type Spec = { label: string; value: string };
+
+/** Longer engineering write-up, from the case study documents the client supplies. */
+export type CaseStudy = {
+  headline: string;
+  intro: string;
+  challenges: string[];
+  solutions: string[];
+  results: string[];
+};
 
 export type Project = {
   slug: string;
@@ -27,8 +38,9 @@ export type Project = {
   photos: number;
   /** Alt text for the cover photo (01.jpg). */
   alt: string;
-  /** Renders, not site photos. */
-  renders?: boolean;
+  /** Numbers of the photos that are renders, not site photos (1 = 01.jpg). */
+  renders?: number[];
+  caseStudy?: CaseStudy;
   featured?: boolean;
   published: boolean;
   /** Internal: open questions for the client. Never rendered. */
@@ -40,37 +52,174 @@ const all: Project[] = [
     slug: "kia-motors-showroom-verna",
     name: "KIA Motors Showroom",
     location: "Verna, Goa",
-    client: "KIA Motors dealership",
+    client: "ADC Kia (Automotiveis De Cristal)",
     sectors: ["commercial-institutional"],
     summary:
-      "Structural design of a car showroom and workshop: a long-span steel frame with lattice trusses carrying the roof over an open display floor.",
+      "Structural design of a car showroom with a 34 m column-free span: concrete up to plinth level, and a steel portal frame with tubular roof trusses above.",
     scope: "Structural design",
-    photos: 8,
+    specs: [
+      { label: "Built-up area", value: "1,300 m²" },
+      { label: "Span", value: "34 m, column-free" },
+      { label: "Trusses", value: "Tata YST 310 tubular sections" },
+      { label: "Columns", value: "Jindal universal beams" },
+      { label: "Year", value: "2019" },
+    ],
+    photos: 4,
     alt: "Completed KIA Motors showroom at Verna with its red fascia and glazed front",
     featured: true,
+    caseStudy: {
+      headline: "34 metres without a column.",
+      intro:
+        "The architecture called for an open showroom floor and left little depth for the roof structure. Both had to be solved in the same frame.",
+      challenges: [
+        "A 34 m clear span with no intermediate columns",
+        "Restricted depth for the roof trusses",
+        "Architectural requirements to be met without losing structural efficiency",
+      ],
+      solutions: [
+        "Steel portal frame system for the long span",
+        "Roof trusses in Tata YST 310 tubular sections",
+        "Columns in Jindal universal beam sections",
+        "Reinforced concrete construction up to plinth level",
+      ],
+      results: [
+        "Unobstructed showroom floor across the full 34 m",
+        "Trusses that fit the depth the architecture allowed",
+        "More freedom in planning the showroom and displaying vehicles",
+      ],
+    },
     published: true,
-    note: "Confirm the client name (dealer company) to display.",
+    note: "Client name spelled as in the case study document; confirm the spelling. The Drive subfolder 'Not to be used' holds photos the client does not want published.",
+  },
+  {
+    slug: "isprava-mandrem",
+    name: "Mandrem Estates and Villas",
+    location: "Mandrem, Goa",
+    client: "Isprava",
+    architect: "Studio Bemodio and Broadway Malyan",
+    sectors: ["villas-residences"],
+    summary:
+      "Five estates and ten villas on a sloping site in Mandrem, each with its own swimming pool, with retaining walls more than 8 m high.",
+    scope: "Structural design",
+    specs: [
+      { label: "Size", value: "5 estates and 10 villas" },
+      { label: "Retaining walls", value: "Over 8 m high" },
+      { label: "Year", value: "2025" },
+    ],
+    photos: 12,
+    alt: "Hillside villas at Mandrem with swimming pools raised above the slope",
+    featured: true,
+    caseStudy: {
+      headline: "Fifteen homes on a hillside.",
+      intro:
+        "The plots fall steeply, sit close to their boundaries and carry a swimming pool each. Most of the engineering went into the ground: foundations, retaining walls and pool supports.",
+      challenges: [
+        "Large changes in ground level across the site",
+        "Overlapping footings between neighbouring columns",
+        "Retaining walls over 8 m high, with foundations that could not cross the plot boundary",
+        "Swimming pools on backfilled soil, at risk of uneven settlement",
+        "Single-flight steel staircases inside all five estates",
+      ],
+      solutions: [
+        "Combined footings wherever isolated footings overlapped",
+        "L-shaped concrete retaining walls with one-sided foundations",
+        "A separate concrete frame under each pool, so it does not rest on the backfill",
+        "Steel staircases sized to suit both the structure and the architecture",
+      ],
+      results: [
+        "Efficient use of concrete and reinforcement steel",
+        "Simpler foundation layouts",
+        "Retaining walls kept inside the property line",
+        "The architectural design preserved",
+      ],
+    },
+    published: true,
+    note: "Photos: Carino, Fresca, Azora and Clara villas. Architect names as spelled in the case study; confirm.",
   },
   {
     slug: "latambarcem-brewery-bicholim",
     name: "Latambarcem Breweries",
     location: "Bicholim, Goa",
     client: "Latambarcem Breweries Pvt. Ltd.",
-    architect: "Roheet Hede",
+    architect: "Roheet Hede & Associates",
     sectors: ["industrial-manufacturing", "rehabilitation-retrofitting"],
     summary:
-      "An old industrial building converted into a working brewery. The roof was replaced with a new steel portal frame structure spanning 18 m, set within the existing walls.",
+      "An old industrial building converted into a working brewery of about 2,500 m². New 18 m steel portal frames were combined with parts of the existing building, which were kept and retrofitted.",
+    scope: "Structural design and retrofitting",
     specs: [
-      { label: "Area", value: "1,200 m²" },
+      { label: "Built-up area", value: "Approx. 2,500 m²" },
       { label: "Span", value: "18 m steel portal frame" },
-      { label: "Columns", value: "Universal beams" },
-      { label: "Lattice", value: "Tata 310 RHS/SHS" },
-      { label: "Connections", value: "Bolted / welded" },
+      { label: "Columns", value: "Jindal universal beams" },
+      { label: "Lattice", value: "Tata YST 310 tubular sections" },
+      { label: "Connections", value: "Bolted" },
     ],
-    photos: 9,
+    photos: 12,
     alt: "Finished brewery building at Bicholim with a glazed steel-framed facade",
     featured: true,
+    caseStudy: {
+      headline: "Lighter steel, faster construction.",
+      intro:
+        "This was our first industrial project. The client wanted a light, steel-efficient structure that could be built quickly, while keeping part of the old building.",
+      challenges: [
+        "Keeping steel consumption and construction cost low",
+        "Retaining and retrofitting part of the existing building",
+        "Joining new and existing structural systems",
+        "Simple fabrication and erection on site",
+      ],
+      solutions: [
+        "Concrete up to plinth level with a steel superstructure above",
+        "Portal frames in Tata YST 310 tubular sections and Jindal universal beams",
+        "Bolted connections for quicker assembly",
+        "Existing roof structure retrofitted",
+        "Detailed shop drawings for the fabrication team on site",
+      ],
+      results: [
+        "A lightweight, material-efficient structure",
+        "Less demolition and rebuilding",
+        "Closer coordination between design and site",
+      ],
+    },
     published: true,
+    note: "Old site gave 1,200 m² and bolted / welded connections; the client's case study gives approx. 2,500 m² and bolted. Case study used.",
+  },
+  {
+    slug: "kings-mansion-candolim",
+    name: "Kings Mansion Resort",
+    location: "Candolim, Goa",
+    client: "JMJ Group",
+    architect: "Gauravi Creations",
+    sectors: ["hospitality", "rehabilitation-retrofitting"],
+    summary: "A private beachfront villa in Candolim turned into a 48-key resort, by strengthening the existing buildings and adding new concrete structures between them.",
+    scope: "Redesign, retrofitting and extension",
+    specs: [{ label: "Size", value: "48 keys" }],
+    photos: 9,
+    alt: "Kings Mansion resort in Candolim after its redevelopment",
+    featured: true,
+    caseStudy: {
+      headline: "A villa becomes a 48-key resort.",
+      intro:
+        "The property, formerly known as Kingfisher Villa, was redeveloped as a beachfront resort. We designed the structure for the change of use, keeping existing buildings wherever feasible.",
+      challenges: [
+        "New structures to be built between existing buildings",
+        "New footings overlapping existing ones",
+        "Load-bearing walls to be removed without losing stability",
+        "Water tanks, septic tanks and soak pits to fit in tight spaces",
+      ],
+      solutions: [
+        "Foundation layouts that resolve the clashes between old and new footings",
+        "Structural steel load-transfer systems in place of load-bearing walls",
+        "Existing members retrofitted and strengthened",
+        "Additional guest rooms in reinforced concrete",
+        "Demolition and rebuilding only where necessary",
+      ],
+      results: [
+        "Existing buildings kept in use instead of full demolition",
+        "More freedom for the architect once the walls were removed",
+        "Extra guest rooms within an already built-up site",
+      ],
+    },
+    published: true,
+    note: "The case study document also covers the property's ownership history (named individuals, auctions, sale price). Left out on purpose; confirm before adding.",
   },
   {
     slug: "caculo-mall-roof-panaji",
@@ -87,32 +236,6 @@ const all: Project[] = [
     published: true,
   },
   {
-    slug: "planet-hollywood-utorda",
-    name: "Planet Hollywood Beach Resort",
-    location: "Utorda, Goa",
-    client: "Planet Hollywood Goa",
-    sectors: ["hospitality"],
-    summary: "Steel-framed structures at the Planet Hollywood beach resort site in Utorda.",
-    photos: 7,
-    alt: "Steel frame being erected at the Planet Hollywood resort site at sunset",
-    featured: true,
-    published: true,
-    note: "Confirm scope of work (Drive folder has site photos only).",
-  },
-  {
-    slug: "goa-glass-fibre-unit",
-    name: "Glass Fibre Manufacturing Unit",
-    location: "Goa",
-    client: "Goa Glass Fibre (Binani 3B)",
-    sectors: ["industrial-manufacturing"],
-    summary: "A multi-storey steel-clad manufacturing building for Goa Glass Fibre, part of Binani 3B.",
-    photos: 3,
-    alt: "Multi-storey steel-clad glass fibre manufacturing building",
-    featured: true,
-    published: true,
-    note: "Confirm location, scope and Formscape vs SACPL attribution (brief, Portfolio sheet).",
-  },
-  {
     slug: "dry-mix-plant-banda",
     name: "Dry Mix Mortar Plant",
     location: "Banda, Maharashtra",
@@ -127,7 +250,7 @@ const all: Project[] = [
       { label: "Lattice", value: "Tata 310 RHS/SHS" },
       { label: "Connections", value: "Bolted" },
     ],
-    photos: 9,
+    photos: 10,
     alt: "Completed blue-clad dry mix mortar plant at Banda",
     featured: true,
     published: true,
@@ -149,20 +272,196 @@ const all: Project[] = [
     published: true,
   },
   {
-    slug: "stack-tower-mopa-airport",
-    name: "Exhaust Stack Tower, Mopa Airport",
-    location: "Mopa International Airport, Goa",
-    client: "Pai Kane Group",
-    sectors: ["industrial-manufacturing"],
-    summary: "Analysis and design of a 30 m steel stack tower for dead load and wind loads.",
-    specs: [
-      { label: "Height", value: "30 m" },
-      { label: "Design loads", value: "Dead load, wind" },
-    ],
-    photos: 1,
-    alt: "Lattice stack tower being lifted into place by a mobile crane at Mopa",
+    slug: "isprava-reis-magos",
+    name: "Estates at Reis Magos",
+    location: "Reis Magos, Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Private estates above the Mandovi river, with long cantilevered terraces and infinity pools, shown from concrete frame to completion.",
+    photos: 11,
+    alt: "Completed estate at Reis Magos with cantilevered terraces above a pool",
+    featured: true,
     published: true,
-    note: "The same crane photo also appears in the Drive 'Visakhapatnam' folder; confirm which site it shows.",
+    note: "Photos: Estate de Terrosa, Estate de Alta Marea and construction stage. Estate de Mar folder has landscape shots only, not used. Confirm architect and scope.",
+  },
+  {
+    slug: "pai-kane-shed-8400-banda",
+    name: "Pai Kane Industrial Shed, 8,400 m²",
+    location: "Banda, Maharashtra",
+    client: "Pai Kane Group",
+    sectors: ["industrial-manufacturing", "warehousing-logistics"],
+    summary:
+      "An 8,400 m² steel-framed industrial shed on the Pai Kane campus at Banda.",
+    specs: [
+      { label: "Area", value: "8,400 m²" },
+    ],
+    photos: 2,
+    alt: "Completed 8,400 m² Pai Kane shed at Banda",
+    featured: true,
+    published: true,
+    note: "Location taken from photo GPS (same campus as the 1,500 m² shed).",
+  },
+  {
+    slug: "wadi-house-siolim",
+    name: "Wadi House",
+    location: "Siolim, Goa",
+    client: "Zedpoint Homes",
+    sectors: ["villas-residences"],
+    summary: "A completed two-storey private villa with a pool in Siolim, built on an RCC frame.",
+    specs: [
+      { label: "Built-up area", value: "4,036 sq ft" },
+      { label: "Site area", value: "5,382 sq ft" },
+    ],
+    photos: 14,
+    alt: "Completed Wadi House in Siolim, a white two-storey villa behind a gated wall",
+    renders: [9, 10, 11, 12],
+    featured: true,
+    published: true,
+    note: "Merged: old-site 'Villa at Siolim' (same render) with Drive 'wadi house, Siolim'. Areas are from the Zed Point brochure.",
+  },
+  {
+    slug: "planet-hollywood-utorda",
+    name: "Planet Hollywood Beach Resort",
+    location: "Utorda, Goa",
+    client: "Planet Hollywood Goa",
+    sectors: ["hospitality"],
+    summary: "Steel-framed structures at the Planet Hollywood beach resort site in Utorda.",
+    photos: 9,
+    alt: "Steel frame being erected at the Planet Hollywood resort site at sunset",
+    featured: true,
+    published: true,
+    note: "Confirm scope of work (Drive folder has site photos only).",
+  },
+  {
+    slug: "goa-glass-fibre-unit",
+    name: "Glass Fibre Manufacturing Unit",
+    location: "Goa",
+    client: "Goa Glass Fibre (Binani 3B)",
+    sectors: ["industrial-manufacturing"],
+    summary: "A multi-storey steel-clad manufacturing building for Goa Glass Fibre, part of Binani 3B.",
+    photos: 3,
+    alt: "Multi-storey steel-clad glass fibre manufacturing building",
+    featured: true,
+    published: true,
+    note: "Confirm location, scope and Formscape vs SACPL attribution (brief, Portfolio sheet).",
+  },
+  {
+    slug: "isprava-alvora",
+    name: "Alvora Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Three-storey villas in rows, each with double-height living spaces, a garden and a private pool.",
+    photos: 9,
+    alt: "Three-storey Alvora villa seen across its private pool",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-amora",
+    name: "Amora Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Villas with clay-tiled pitched roofs arranged around a central pool court.",
+    photos: 10,
+    alt: "Aerial view of an Amora villa with tiled roofs around a pool court",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-calisto",
+    name: "Calisto Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Two-storey villas with arched openings, high ceilings and tiled roofs, set in a wooded site.",
+    photos: 10,
+    alt: "Calisto villa with arched windows beside its pool",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-beleza",
+    name: "Beleza Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Two-storey villas with colonnaded verandahs, roof terraces and private pools.",
+    photos: 10,
+    alt: "Beleza villa with a colonnaded verandah facing its pool",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-enia",
+    name: "Enia Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Villas with gabled living pavilions, high ceilings and wide arched windows around a pool.",
+    photos: 10,
+    alt: "Enia villa with a gabled living pavilion beside its pool",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-mila",
+    name: "Mila Villas",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "Villas with column-lined verandahs, tiled roofs and large glazed openings on to the pool.",
+    photos: 11,
+    alt: "Mila villa with arched glazing and a tiled roof beside its pool",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "isprava-vitalda",
+    name: "Vitalda Serenity",
+    location: "Goa",
+    client: "Isprava",
+    sectors: ["villas-residences"],
+    summary:
+      "A villa with an exposed pitched roof over the living room, a full-height arched window and a raised pool.",
+    photos: 10,
+    alt: "Vitalda Serenity villa with a raised pool and white arches",
+    published: true,
+    note: "Confirm location, architect and scope: the Drive folder has photos only.",
+  },
+  {
+    slug: "anjuna-house",
+    name: "Anjuna House",
+    location: "Anjuna, Goa",
+    sectors: ["villas-residences"],
+    summary:
+      "A private house with an open pavilion beside the pool, under an exposed pitched roof.",
+    photos: 7,
+    alt: "Anjuna House at dusk with its open pavilion lit beside the pool",
+    published: true,
+    note: "Confirm architect.",
+  },
+  {
+    slug: "warehouse-insuli",
+    name: "Warehouse, Insuli",
+    location: "Insuli, Maharashtra",
+    client: "Yanni Infra Projects Pvt. Ltd.",
+    sectors: ["warehousing-logistics", "industrial-manufacturing"],
+    summary:
+      "A steel-framed warehouse with a pitched truss roof and clear floor space inside.",
+    photos: 3,
+    alt: "Completed warehouse at Insuli with blue cladding",
+    featured: true,
+    published: true,
+    note: "Confirm area and span.",
   },
   {
     slug: "villas-parra",
@@ -182,40 +481,129 @@ const all: Project[] = [
   {
     slug: "urvi-residences",
     name: "Urvi",
-    location: "Goa",
+    location: "Verla, Goa",
     client: "Zedpoint Homes",
     sectors: ["villas-residences"],
-    summary: "Residential development by Zedpoint Homes: RCC frame on isolated footings and raft foundations.",
-    photos: 7,
-    alt: "Foundation and column reinforcement on the Urvi site",
+    summary: "A development of 14 homes under barrel-vaulted concrete roofs, with an RCC frame on isolated footings and raft foundations.",
+    photos: 13,
+    alt: "Architectural render of Urvi, white homes with barrel-vaulted roofs",
+    renders: [1, 2, 3],
     published: true,
-    note: "Confirm location and scope (zedpoint.in/project/urvi).",
+    note: "Location and unit count from the Zed Point brochure. May be the same job as '14 Villas, Verla Canca' (also 14 units with vaulted roofs); confirm.",
   },
   {
-    slug: "wadi-house-siolim",
-    name: "Wadi House",
+    slug: "la-gaia-siolim",
+    name: "La-Gaia",
     location: "Siolim, Goa",
-    client: "Zedpoint Homes",
+    client: "Equiknox",
     sectors: ["villas-residences"],
-    summary: "A two-storey private villa with a pool, in Siolim.",
+    summary:
+      "A development of private villas in Siolim with terraces and rooftop pools.",
     photos: 5,
-    alt: "Architectural render of Wadi House, a white two-storey villa at dusk",
-    renders: true,
+    alt: "Architectural render of La-Gaia villas on a tree-lined lane in Siolim",
+    renders: [1, 2, 3, 4],
     published: true,
-    note: "Merged: old-site 'Villa at Siolim' (same render) with Drive 'wadi house, Siolim'. Photos 01-04 are renders.",
+    note: "Renders are from the Equiknox brochure. Confirm scope; add site photos once the structure is up.",
   },
   {
-    slug: "kings-mansion-candolim",
-    name: "Kings Mansion Resort",
-    location: "Candolim, Goa",
-    architect: "Gauravi Creations",
-    sectors: ["hospitality", "rehabilitation-retrofitting"],
-    summary: "Redesign and extension of the Kings Mansion resort buildings in Candolim.",
-    scope: "Redesign and extension",
+    slug: "pai-kane-shed-banda",
+    name: "Pai Kane Industrial Shed, 1,500 m²",
+    location: "Banda, Maharashtra",
+    client: "Pai Kane Group",
+    sectors: ["industrial-manufacturing", "warehousing-logistics"],
+    summary: "A 1,500 m² industrial shed: steel portal frame spanning 20 m with bolted connections.",
+    specs: [
+      { label: "Area", value: "1,500 m²" },
+      { label: "Span", value: "20 m steel portal frame" },
+      { label: "Columns", value: "Universal beams" },
+      { label: "Lattice", value: "Tata 310 RHS/SHS" },
+      { label: "Connections", value: "Bolted" },
+    ],
     photos: 6,
-    alt: "Kings Mansion resort building in Candolim during its extension",
+    alt: "Inside the Pai Kane shed at Banda, looking up at the steel roof",
     featured: true,
     published: true,
+    note: "Merged: old-site 'Factory for Pai Kane' and 'Shed at Banda for Pai Kane and Group'.",
+  },
+  {
+    slug: "pai-kane-shed-800-banda",
+    name: "Pai Kane Industrial Shed, 800 m²",
+    location: "Banda, Maharashtra",
+    client: "Pai Kane Group",
+    sectors: ["industrial-manufacturing"],
+    summary:
+      "An 800 m² steel-framed industrial shed with crane girders along both sides.",
+    specs: [
+      { label: "Area", value: "800 m²" },
+    ],
+    photos: 2,
+    alt: "Open end of the 800 m² Pai Kane shed showing its steel frame and crane girders",
+    published: true,
+    note: "Location taken from photo GPS (same campus as the 1,500 m² shed).",
+  },
+  {
+    slug: "candolim-house",
+    name: "Candolim House",
+    location: "Candolim, Goa",
+    sectors: ["villas-residences"],
+    summary:
+      "A two-storey private house with balconies, a roof terrace and a pergola.",
+    photos: 1,
+    alt: "Completed two-storey house in Candolim",
+    published: true,
+    note: "May be the finished stage of 'Residence at Candolim'; confirm.",
+  },
+  {
+    slug: "stack-tower-mopa-airport",
+    name: "Exhaust Stack Tower, Mopa Airport",
+    location: "Mopa International Airport, Goa",
+    client: "Pai Kane Group",
+    sectors: ["industrial-manufacturing"],
+    summary: "Analysis and design of a 30 m steel stack tower for dead load and wind loads.",
+    specs: [
+      { label: "Height", value: "30 m" },
+      { label: "Design loads", value: "Dead load, wind" },
+    ],
+    photos: 1,
+    alt: "Lattice stack tower being lifted into place by a mobile crane at Mopa",
+    published: true,
+    note: "The same crane photo also appears in the Drive 'Visakhapatnam' folder; confirm which site it shows.",
+  },
+  {
+    slug: "farhan-house",
+    name: "Farhan House",
+    location: "Goa",
+    sectors: ["villas-residences"],
+    summary:
+      "A multi-storey private residence with an RCC frame and arched openings.",
+    photos: 4,
+    alt: "Farhan House under construction with scaffolding around its concrete frame",
+    published: true,
+    note: "Confirm location, and the owner's consent to use the name.",
+  },
+  {
+    slug: "gupta-house",
+    name: "Gupta House",
+    location: "Goa",
+    sectors: ["villas-residences"],
+    summary:
+      "A two-storey private residence with a projecting upper floor and curved window openings.",
+    photos: 4,
+    alt: "Gupta House under construction with a projecting upper floor",
+    published: true,
+    note: "Drive folder: 'Rajesh Gupta House'. First name left out for privacy. Confirm location and consent.",
+  },
+  {
+    slug: "rizwan-house",
+    name: "Rizwan House",
+    location: "Goa",
+    sectors: ["villas-residences"],
+    summary:
+      "A private residence with gabled roofs and tall arched openings.",
+    photos: 2,
+    alt: "Rizwan House under construction, showing its gabled roofs",
+    published: true,
+    note: "Confirm location, and the owner's consent to use the name.",
   },
   {
     slug: "row-villas-serraulim",
@@ -237,7 +625,7 @@ const all: Project[] = [
     sectors: ["villas-residences", "rehabilitation-retrofitting"],
     summary: "Renovation of a traditional Goan house (wada) at Kavlem.",
     scope: "Renovation",
-    photos: 2,
+    photos: 5,
     alt: "Reinforcement and new concrete work at Sarjyotishi's Wada",
     published: true,
     note: "Merged: old-site 'Sarjyotishis Wada' and 'Proposed Renovation of Sarjyotishis House'.",
@@ -251,29 +639,9 @@ const all: Project[] = [
     summary: "A development of fourteen G+2 villas.",
     photos: 2,
     alt: "Architectural render of the Verla villas with arched facades",
-    renders: true,
+    renders: [1],
     published: true,
     note: "Merged: old-site '14 Villa G+2, Verla canca' and 'Villas at Verla'. Photo 01 is a render.",
-  },
-  {
-    slug: "pai-kane-shed-banda",
-    name: "Industrial Shed for Pai Kane Group",
-    location: "Banda, Maharashtra",
-    client: "Pai Kane Group",
-    sectors: ["industrial-manufacturing", "warehousing-logistics"],
-    summary: "A 1,500 m² industrial shed: steel portal frame spanning 20 m with bolted connections.",
-    specs: [
-      { label: "Area", value: "1,500 m²" },
-      { label: "Span", value: "20 m steel portal frame" },
-      { label: "Columns", value: "Universal beams" },
-      { label: "Lattice", value: "Tata 310 RHS/SHS" },
-      { label: "Connections", value: "Bolted" },
-    ],
-    photos: 3,
-    alt: "Inside the Pai Kane shed at Banda, looking up at the steel roof",
-    featured: true,
-    published: true,
-    note: "Merged: old-site 'Factory for Pai Kane' and 'Shed at Banda for Pai Kane and Group'.",
   },
   {
     slug: "industrial-shed-corlim-idc",
@@ -283,6 +651,7 @@ const all: Project[] = [
     summary: "A steel industrial shed on a plot in the Corlim industrial estate.",
     photos: 2,
     alt: "Render of the industrial shed at Corlim IDC",
+    renders: [1],
     published: true,
   },
   {
@@ -294,7 +663,7 @@ const all: Project[] = [
     summary: "A steel-framed industrial building in the Verna industrial estate.",
     photos: 1,
     alt: "Steel frame of the Goa Sincters industrial building at Verna",
-    published: true,
+    published: false,
   },
   {
     slug: "binani-hvac-plant-colvale",
@@ -305,7 +674,7 @@ const all: Project[] = [
     summary: "Structure for an HVAC plant at the Binani works in Colvale.",
     photos: 1,
     alt: "HVAC plant structure under construction at Colvale",
-    published: true,
+    published: false,
   },
   {
     slug: "radiology-roof-gmc",
@@ -339,7 +708,7 @@ const all: Project[] = [
     summary: "A structural steel roof for MVR at Bambolim.",
     photos: 1,
     alt: "Steel roof trusses for MVR at Bambolim",
-    published: true,
+    published: false,
   },
   {
     slug: "guest-house-bogmalo",
@@ -349,7 +718,7 @@ const all: Project[] = [
     summary: "Structural design for a guest house at Bogmalo.",
     photos: 1,
     alt: "Guest house at Bogmalo",
-    published: true,
+    published: false,
   },
   {
     slug: "karaswada-roof",
@@ -359,7 +728,7 @@ const all: Project[] = [
     summary: "A steel roof structure at Karaswada.",
     photos: 1,
     alt: "Steel roof at Karaswada",
-    published: true,
+    published: false,
     note: "Confirm client and building type.",
   },
   {
@@ -369,7 +738,7 @@ const all: Project[] = [
     architect: "Lester",
     sectors: ["villas-residences"],
     summary: "A multi-storey private residence in Candolim.",
-    photos: 1,
+    photos: 3,
     alt: "Lester House in Candolim",
     published: true,
   },
@@ -382,8 +751,8 @@ const all: Project[] = [
     summary: "A roof structure for a residence designed by architect Roheet Hede.",
     photos: 1,
     alt: "Architectural render of the residence by Roheet Hede & Associates",
-    renders: true,
-    published: true,
+    renders: [1],
+    published: false,
     note: "May be the same job as 'Bungalow Roof for Arch. Roheet Hede'; confirm.",
   },
   {
@@ -394,7 +763,7 @@ const all: Project[] = [
     summary: "Structural work at Saptkoteshwar.",
     photos: 1,
     alt: "Single-storey building with a tiled roof at Saptkoteshwar",
-    published: true,
+    published: false,
     note: "Confirm building type and scope.",
   },
   {
@@ -405,7 +774,7 @@ const all: Project[] = [
     summary: "Slab and frame design for a private residence at Thivim.",
     photos: 1,
     alt: "Slab reinforcement on the Thivim residence",
-    published: true,
+    published: false,
   },
   {
     slug: "residence-candolim",
@@ -415,7 +784,7 @@ const all: Project[] = [
     summary: "Foundations and frame for a residential building in Candolim.",
     photos: 1,
     alt: "Foundations of a residential building in Candolim",
-    published: true,
+    published: false,
   },
   {
     slug: "ravindra-bhavan",
@@ -425,7 +794,7 @@ const all: Project[] = [
     summary: "Structural work at Ravindra Bhavan.",
     photos: 1,
     alt: "Steel and concrete frame at Ravindra Bhavan",
-    published: true,
+    published: false,
     note: "Confirm which Ravindra Bhavan and the scope.",
   },
   {
@@ -446,7 +815,7 @@ const all: Project[] = [
     summary: "Design of a reinforced concrete swimming pool: a liquid retaining structure.",
     photos: 1,
     alt: "Reinforcement for a swimming pool shell",
-    published: true,
+    published: false,
   },
   {
     slug: "campal-pool-roof-refurbishment",
@@ -474,7 +843,7 @@ export function projectPhotos(p: Project) {
     const n = String(i + 1).padStart(2, "0");
     return {
       src: `/images/projects/${p.slug}/${n}.jpg`,
-      alt: i === 0 ? p.alt : `${p.name}, ${p.renders && i < p.photos - 1 ? "render" : "photo"} ${i + 1}`,
+      alt: i === 0 ? p.alt : `${p.name}, ${p.renders?.includes(i + 1) ? "render" : "photo"} ${i + 1}`,
     };
   });
 }

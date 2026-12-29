@@ -23,7 +23,7 @@ export default function MethodologyPage() {
         title="Structural design methodology."
         body={methodology.intro[0]}
         crumbs={[{ label: "Methodology", href: "/methodology" }]}
-        image="/images/projects/kia-motors-showroom-verna/04.jpg"
+        image="/images/projects/kia-motors-showroom-verna/03.jpg"
       />
 
       <section className="bg-cream text-slate">

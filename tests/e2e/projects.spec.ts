@@ -1,3 +1,6 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { projectPhotos, projects } from "../../src/content/projects";
 import { expect, test } from "./fixtures";
 
 test("sector filter narrows the project list", async ({ page }) => {
@@ -27,8 +30,26 @@ test("project card opens its detail page", async ({ page }) => {
   await page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /Latambarcem Breweries/ }).click();
   await expect(page).toHaveURL(/\/projects\/latambarcem-brewery-bicholim$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Latambarcem Breweries");
-  await expect(page.getByText("18 m steel portal frame")).toBeVisible();
+  await expect(page.getByText("18 m steel portal frame", { exact: true })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Projects" })).toBeVisible();
+});
+
+test("a project with a case study shows it", async ({ page }) => {
+  await page.goto("/projects/isprava-mandrem");
+  const study = page.getByRole("region", { name: "Fifteen homes on a hillside." });
+  for (const title of ["The challenge", "What we designed", "The result"]) {
+    await expect(study.getByRole("heading", { name: title })).toBeVisible();
+  }
+  await page.goto("/projects/isprava-alvora");
+  await expect(page.getByText("Case study", { exact: true })).toHaveCount(0);
+});
+
+test("every project has its photos on disk", async () => {
+  for (const p of projects) {
+    const files = readdirSync(join("public/images/projects", p.slug)).sort();
+    const expected = projectPhotos(p).map((photo) => photo.src.split("/").pop());
+    expect(files, p.slug).toEqual(expected);
+  }
 });
 
 test("photo lightbox opens, steps through photos and closes", async ({ page }) => {

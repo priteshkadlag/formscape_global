@@ -42,6 +42,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     ...(project.specs ?? []),
   ].filter(Boolean) as { label: string; value: string }[];
 
+  const study = project.caseStudy;
+  const studyLists = study && [
+    { title: "The challenge", items: study.challenges },
+    { title: "What we designed", items: study.solutions },
+    { title: "The result", items: study.results },
+  ];
+
   const related = projects
     .filter((p) => p.slug !== project.slug && p.sectors.some((s) => project.sectors.includes(s)))
     .sort((a, b) => b.photos - a.photos)
@@ -83,7 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 </Link>
               ))}
             </div>
-            {project.renders && (
+            {project.renders?.length && (
               <p className="mt-6 text-sm text-slate/60">Some images are architectural renders.</p>
             )}
           </aside>
@@ -93,6 +100,38 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </div>
       </section>
+
+      {study && studyLists && (
+        <section aria-labelledby="case-study" className="bg-cream text-slate">
+          <div className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-28">
+            <div className="border-t border-slate/15 pt-16 md:pt-24">
+              <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">Case study</p>
+              <h2
+                id="case-study"
+                className="max-w-4xl text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none tracking-[-0.03em]"
+              >
+                {study.headline}
+              </h2>
+              <p className="mt-8 max-w-3xl text-lg leading-relaxed text-slate/75">{study.intro}</p>
+            </div>
+            <div className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-10">
+              {studyLists.map((l) => (
+                <div key={l.title} className="border-t-2 border-slate pt-5">
+                  <h3 className="text-xl font-bold">{l.title}</h3>
+                  <ul className="mt-4 divide-y divide-slate/15">
+                    {l.items.map((item) => (
+                      <li key={item} className="flex gap-3 py-3 leading-relaxed">
+                        <span aria-hidden="true" className="mt-2 h-2 w-3 shrink-0 -skew-y-[26deg] bg-lime" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="bg-ink text-cream">
