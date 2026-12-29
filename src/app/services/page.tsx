@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
+import Optimisation from "@/components/Optimisation";
 import PageIntro from "@/components/PageIntro";
 import { methodology } from "@/content/company";
 import { services } from "@/content/services";
@@ -25,6 +26,8 @@ export default function ServicesPage() {
         body="Design, detailing, independent checking and value engineering for residential, commercial, hospitality and industrial structures, to Indian design standards."
         crumbs={[{ label: "Services", href: "/services" }]}
       />
+
+      <Optimisation compact />
 
       <section className="bg-cream text-slate">
         <ul className="mx-auto grid max-w-[1600px] gap-px bg-slate/15 px-0 sm:grid-cols-2 lg:grid-cols-3">

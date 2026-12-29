@@ -30,7 +30,7 @@ test("project card opens its detail page", async ({ page }) => {
   await page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /Latambarcem Breweries/ }).click();
   await expect(page).toHaveURL(/\/projects\/latambarcem-brewery-bicholim$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Latambarcem Breweries");
-  await expect(page.getByText("18 m steel portal frame", { exact: true })).toBeVisible();
+  await expect(page.getByText("Span: 18 m steel portal frame.")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Projects" })).toBeVisible();
 });
 
@@ -53,7 +53,7 @@ test("every project has its photos on disk", async () => {
 });
 
 test("photo lightbox opens, steps through photos and closes", async ({ page }) => {
-  await page.goto("/projects/kia-motors-showroom-verna");
+  await page.goto("/projects/isprava-alvora");
   const thumbs = page.getByRole("button", { name: /^Open image:/ });
   const n = await thumbs.count();
   expect(n).toBeGreaterThan(1);

@@ -5,8 +5,6 @@ const pages = [
   { path: "/about", heading: "We bring life to your designs." },
   { path: "/services", heading: "From concept to construction documents." },
   { path: "/services/steel-structures", heading: "Steel Structures" },
-  { path: "/sectors", heading: "Engineering for the way you build." },
-  { path: "/sectors/industrial-manufacturing", heading: "Plants and sheds designed around the process." },
   { path: "/projects", heading: "Structures we have engineered." },
   { path: "/projects/kia-motors-showroom-verna", heading: "KIA Motors Showroom" },
   { path: "/methodology", heading: "Structural design methodology." },
@@ -31,7 +29,6 @@ test("header navigation reaches each section", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [label, url, heading] of [
     ["Services", /\/services$/, "From concept to construction documents."],
-    ["Sectors", /\/sectors$/, "Engineering for the way you build."],
     ["Projects", /\/projects$/, "Structures we have engineered."],
     ["Contact", /\/contact$/, "Discuss your project."],
   ] as const) {
@@ -50,6 +47,8 @@ test("old WordPress URLs redirect to the new pages", async ({ request }) => {
     ["/structural-design-methodology", "/methodology"],
     ["/sample-drawing", "/sample-drawings"],
     ["/completed-projects", "/projects"],
+    ["/sectors", "/projects"],
+    ["/sectors/industrial-manufacturing", "/projects"],
   ];
   for (const [from, to] of redirects) {
     const res = await request.get(from, { maxRedirects: 0 });

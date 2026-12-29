@@ -6,8 +6,9 @@ import CtaBand from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
 import PageIntro from "@/components/PageIntro";
 import ProjectCard from "@/components/ProjectCard";
-import { getProject, projectCover, projectPhotos, projects } from "@/content/projects";
+import { getProject, projectCover, projectPhotoSets, projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
+import { services } from "@/content/services";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -29,18 +30,30 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   });
 }
 
+const label = "text-xs font-semibold uppercase tracking-[0.14em] text-slate/55";
+
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const project = getProject((await params).slug);
   if (!project) notFound();
 
   const projectSectors = sectors.filter((s) => project.sectors.includes(s.slug));
-  const facts = [
-    { label: "Location", value: project.location },
+  const provided = services.filter((s) => project.services?.includes(s.slug));
+
+  // The callout: an explicit highlight, otherwise the project's headline dimension
+  // (which then moves out of the details list so it isn't shown twice).
+  const keySpec = project.highlight ? undefined : project.specs?.find((s) => /span|height/i.test(s.label));
+  const highlight = project.highlight ?? (keySpec && `${keySpec.label}: ${keySpec.value}.`);
+
+  const details = [
     project.client && { label: "Client", value: project.client },
     project.architect && { label: "Architect", value: project.architect },
+    { label: "Location", value: project.location },
+    project.status && { label: "Status", value: project.status },
     project.scope && { label: "Scope", value: project.scope },
-    ...(project.specs ?? []),
+    ...(project.specs ?? []).filter((s) => s !== keySpec),
   ].filter(Boolean) as { label: string; value: string }[];
+
+  const { final, construction } = projectPhotoSets(project);
 
   const study = project.caseStudy;
   const studyLists = study && [
@@ -59,7 +72,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <PageIntro
         eyebrow={projectSectors.map((s) => s.short).join(" · ")}
         title={project.name}
-        body={project.summary}
         crumbs={[
           { label: "Projects", href: "/projects" },
           { label: project.name, href: `/projects/${project.slug}` },
@@ -70,34 +82,71 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <section className="bg-cream text-slate">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:gap-10">
-          <aside className="lg:col-span-4">
-            <dl className="divide-y divide-slate/15 border-y border-slate/15">
-              {facts.map((f) => (
-                <div key={f.label} className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-slate/55">{f.label}</dt>
-                  <dd className="font-semibold">{f.value}</dd>
+          <aside className="lg:col-span-3">
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em]">Project details</h2>
+            <dl className="mt-6 space-y-5">
+              {details.map((d) => (
+                <div key={d.label}>
+                  <dt className={label}>{d.label}</dt>
+                  <dd className="mt-1 font-medium leading-snug">{d.value}</dd>
                 </div>
               ))}
+              {provided.length > 0 && (
+                <div>
+                  <dt className={label}>Services provided by Formscape</dt>
+                  <dd className="mt-1 font-medium leading-snug">
+                    {provided.map((s, i) => (
+                      <span key={s.slug}>
+                        {i > 0 && ", "}
+                        <Link href={`/services/${s.slug}`} className="underline underline-offset-4 hover:text-ink">
+                          {s.title}
+                        </Link>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {projectSectors.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/sectors/${s.slug}`}
-                  className="border border-slate/25 px-3 py-2 text-sm font-semibold transition-colors hover:border-slate"
-                >
-                  {s.name} →
-                </Link>
-              ))}
-            </div>
             {project.renders?.length && (
-              <p className="mt-6 text-sm text-slate/60">Some images are architectural renders.</p>
+              <p className="mt-8 text-sm text-slate/60">Some images are architectural renders.</p>
             )}
           </aside>
-          <div className="lg:col-span-8">
-            <h2 className="sr-only">Photos</h2>
-            <Gallery photos={projectPhotos(project)} columns="sm:grid-cols-2" />
+
+          <div className="lg:col-span-8 lg:col-start-5">
+            <p className="text-[clamp(1.4rem,2.4vw,2.1rem)] font-semibold leading-[1.3] tracking-[-0.01em]">
+              {project.summary}
+            </p>
+            {project.description && (
+              <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate/80">
+                {project.description.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            )}
+            {highlight && (
+              <div className="mt-12 flex items-center gap-6 border-y-4 border-slate py-8 md:gap-8">
+                <span aria-hidden="true" className="h-5 w-9 shrink-0 -skew-y-[26deg] bg-lime" />
+                <p className="border-l border-slate/30 pl-6 text-xl font-semibold leading-snug md:pl-8 md:text-2xl">
+                  {highlight}
+                </p>
+              </div>
+            )}
           </div>
+        </div>
+
+        <div className="mx-auto max-w-[1600px] space-y-16 px-5 pb-20 md:px-10 md:pb-28">
+          <div>
+            <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-slate/60">
+              {construction.length > 0 ? "Completed" : "Photos"}
+            </h2>
+            <Gallery photos={final} />
+          </div>
+          {construction.length > 0 && (
+            <div>
+              <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-slate/60">During construction</h2>
+              <Gallery photos={construction} />
+            </div>
+          )}
         </div>
       </section>
 

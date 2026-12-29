@@ -54,9 +54,9 @@ const jsonLd = {
   email: site.email,
   address: offices.map((o) => ({
     "@type": "PostalAddress",
-    streetAddress: o.address.slice(0, -1).join(", "),
+    streetAddress: o.address.slice(0, -1).join(", ") || undefined,
     addressLocality: o.city === "Goa" ? "Alto Porvorim" : o.city,
-    addressRegion: o.city === "Goa" ? "Goa" : undefined,
+    addressRegion: o.city === "Goa" ? "Goa" : o.city === "Mumbai" ? "Maharashtra" : undefined,
     postalCode: o.address.at(-1)?.match(/\d{6}/)?.[0],
     addressCountry: "IN",
   })),

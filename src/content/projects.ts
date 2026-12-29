@@ -9,6 +9,11 @@
 // `published: false` hides a project everywhere (listing, detail page, sitemap).
 // Projects with a single photo and no specs or scope are hidden until the client
 // supplies more (29 Dec 2026).
+//
+// Final vs construction photos: when Nayan sends the "Final" and "Construction"
+// sets, add them to the project folder and list the construction-stage photo
+// numbers in `construction` (e.g. [6, 7, 8]). The project page then shows two
+// galleries, "Completed" and "During construction". Without it, one gallery.
 
 import type { SectorSlug } from "./sectors";
 
@@ -32,10 +37,20 @@ export type Project = {
   sectors: SectorSlug[];
   /** One or two sentences. Facts only: no figures the client has not supplied. */
   summary: string;
+  /** Longer write-up under the lead statement on the project page. */
+  description?: string[];
+  /** One standout fact for the callout box. Defaults to the span or height spec. */
+  highlight?: string;
+  /** e.g. "Completed in 2023" or "Under construction". */
+  status?: string;
+  /** Slugs from services.ts, listed as "Services provided by Formscape". */
+  services?: string[];
   scope?: string;
   specs?: Spec[];
   /** Number of photos in the project's image folder. */
   photos: number;
+  /** Photo numbers (1-based) that show the project under construction. */
+  construction?: number[];
   /** Alt text for the cover photo (01.jpg). */
   alt: string;
   /** Numbers of the photos that are renders, not site photos (1 = 01.jpg). */
@@ -65,6 +80,7 @@ const all: Project[] = [
       { label: "Year", value: "2019" },
     ],
     photos: 4,
+    construction: [3, 4],
     alt: "Completed KIA Motors showroom at Verna with its red fascia and glazed front",
     featured: true,
     caseStudy: {
@@ -107,6 +123,7 @@ const all: Project[] = [
       { label: "Year", value: "2025" },
     ],
     photos: 12,
+    construction: [12],
     alt: "Hillside villas at Mandrem with swimming pools raised above the slope",
     featured: true,
     caseStudy: {
@@ -154,6 +171,7 @@ const all: Project[] = [
       { label: "Connections", value: "Bolted" },
     ],
     photos: 12,
+    construction: [2, 3, 4, 5, 6, 7, 10, 11, 12],
     alt: "Finished brewery building at Bicholim with a glazed steel-framed facade",
     featured: true,
     caseStudy: {
@@ -193,6 +211,7 @@ const all: Project[] = [
     scope: "Redesign, retrofitting and extension",
     specs: [{ label: "Size", value: "48 keys" }],
     photos: 9,
+    construction: [4, 5, 6, 7, 8, 9],
     alt: "Kings Mansion resort in Candolim after its redevelopment",
     featured: true,
     caseStudy: {
@@ -280,6 +299,7 @@ const all: Project[] = [
     summary:
       "Private estates above the Mandovi river, with long cantilevered terraces and infinity pools, shown from concrete frame to completion.",
     photos: 11,
+    construction: [8, 9, 10, 11],
     alt: "Completed estate at Reis Magos with cantilevered terraces above a pool",
     featured: true,
     published: true,
@@ -445,6 +465,7 @@ const all: Project[] = [
     summary:
       "A private house with an open pavilion beside the pool, under an exposed pitched roof.",
     photos: 7,
+    construction: [7],
     alt: "Anjuna House at dusk with its open pavilion lit beside the pool",
     published: true,
     note: "Confirm architect.",
@@ -458,6 +479,7 @@ const all: Project[] = [
     summary:
       "A steel-framed warehouse with a pitched truss roof and clear floor space inside.",
     photos: 3,
+    construction: [3],
     alt: "Completed warehouse at Insuli with blue cladding",
     featured: true,
     published: true,
@@ -739,6 +761,7 @@ const all: Project[] = [
     sectors: ["villas-residences"],
     summary: "A multi-storey private residence in Candolim.",
     photos: 3,
+    construction: [2, 3],
     alt: "Lester House in Candolim",
     published: true,
   },
@@ -846,6 +869,16 @@ export function projectPhotos(p: Project) {
       alt: i === 0 ? p.alt : `${p.name}, ${p.renders?.includes(i + 1) ? "render" : "photo"} ${i + 1}`,
     };
   });
+}
+
+/** Photos split into the finished project and the construction stage. */
+export function projectPhotoSets(p: Project) {
+  const all = projectPhotos(p);
+  const during = new Set(p.construction ?? []);
+  return {
+    final: all.filter((_, i) => !during.has(i + 1)),
+    construction: all.filter((_, i) => during.has(i + 1)),
+  };
 }
 
 export function projectCover(p: Project) {

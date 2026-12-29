@@ -4,6 +4,7 @@ import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import { Affiliations, ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
+import Optimisation from "@/components/Optimisation";
 import PageIntro from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
 import { affiliations, companyProfile, directors, pillars, story, values, whyChoose } from "@/content/company";
@@ -26,7 +27,7 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About Formscape Global"
         title="We bring life to your designs."
-        body="Structural engineers who work closely with architects and builders, from the first concept to the last drawing."
+        body="Structural engineers who work closely with architects and developers, from the first concept to the last drawing."
         crumbs={[{ label: "About", href: "/about" }]}
         image="/images/team/site-team.jpg"
         imageAlt="Formscape Global engineers reviewing drawings on site"
@@ -63,7 +64,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="glance" className="bg-cream text-slate">
+      <Optimisation compact />
+
+      <section aria-labelledby="glance" className="bg-cream text-slate pt-20 md:pt-28">
         <div className="mx-auto max-w-[1600px] px-5 pb-20 md:px-10 md:pb-28">
           <h2 id="glance" className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">
             Formscape Global at a glance
@@ -71,7 +74,10 @@ export default function AboutPage() {
           <dl className="grid border-t border-slate/15 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ["Practice", "Structural engineering consultancy"],
-              ["Office", offices.map((o) => o.address.join(", ")).join(" · ")],
+              [
+                offices.length > 1 ? "Offices" : "Office",
+                offices.map((o) => (o.address.length ? o.address.join(", ") : o.city)).join(" · "),
+              ],
               ["Directors", directors.map((d) => `${d.name} (${d.role})`).join(", ")],
               ["Services", services.map((x) => x.title).join(", ")],
               ["Sectors", sectors.map((x) => x.name).join(", ")],

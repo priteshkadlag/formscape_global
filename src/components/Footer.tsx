@@ -1,17 +1,18 @@
 import Link from "next/link";
+import { associates } from "@/content/associates";
 import { offices, site } from "@/content/site";
 import BackToTop from "./BackToTop";
 import { LogoMark } from "./Logo";
 import SocialIcons from "./SocialIcons";
 
-// Short footer: the key pages only. Full service and sector lists live on
-// /services and /sectors.
+// Short footer: the key pages only. The full service list lives on /services.
 const columns = [
   {
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
       { label: "Projects", href: "/projects" },
+      ...(associates.published ? [{ label: "Business associates", href: "/associates" }] : []),
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],
@@ -20,7 +21,6 @@ const columns = [
     title: "Expertise",
     links: [
       { label: "Services", href: "/services" },
-      { label: "Sectors", href: "/sectors" },
       { label: "Design methodology", href: "/methodology" },
       { label: "Independent review", href: "/independent-review" },
     ],
@@ -38,7 +38,7 @@ export default function Footer() {
             <LogoMark className="h-12 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed text-cream/70">
-            Structural engineers working with architects and builders across India.
+            Structural engineers working with architects and developers across India.
           </p>
           <div className="mt-6 flex flex-col items-start gap-1">
             <a href={site.phoneHref} className="link-underline text-lg font-semibold">
@@ -72,14 +72,16 @@ export default function Footer() {
               <address key={office.city} className="not-italic leading-relaxed text-cream/75">
                 {offices.length > 1 && <span className="block font-semibold text-cream">{office.city}</span>}
                 {office.address.join(", ")}
-                <a
-                  href={office.mapsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline mt-1 block w-fit py-1.5 text-sm font-semibold text-lime"
-                >
-                  Get directions
-                </a>
+                {office.mapsHref && (
+                  <a
+                    href={office.mapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline mt-1 block w-fit py-1.5 text-sm font-semibold text-lime"
+                  >
+                    Get directions
+                  </a>
+                )}
               </address>
             ))}
           </div>

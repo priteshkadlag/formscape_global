@@ -94,9 +94,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-slate/60">Sectors</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {serviceSectors.map((s) => (
-                  <Link key={s.slug} href={`/sectors/${s.slug}`} className="border border-slate/25 px-3 py-2 text-sm font-semibold hover:border-slate">
+                  <span key={s.slug} className="border border-slate/25 px-3 py-2 text-sm font-semibold">
                     {s.short}
-                  </Link>
+                  </span>
                 ))}
               </div>
             </div>

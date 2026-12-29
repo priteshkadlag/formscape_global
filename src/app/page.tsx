@@ -6,6 +6,7 @@ import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import { ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
+import Optimisation from "@/components/Optimisation";
 import Preloader from "@/components/Preloader";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMeta({
   title: "Structural Engineers & Consultants in Goa | Formscape Global",
   absoluteTitle: true,
   description:
-    "Structural engineers in Porvorim, Goa: structural design, steel and RCC structures, proof checking and value engineering for villas, hotels and industry.",
+    "Structural engineers in Goa and Mumbai. We optimise the architect's plans for fewer columns, more open space and a lower structural cost. RCC, steel and long-span structures.",
   path: "/",
 });
 
@@ -28,6 +29,7 @@ export default function Home() {
       </noscript>
       <Hero />
       <About />
+      <Optimisation />
       <Services />
       <Projects />
       <Numbers />

@@ -49,15 +49,23 @@ export default function Contact() {
                         {line}
                       </span>
                     ))}
+                    {office.address.length === 0 && (
+                      <>
+                        <span className="block">{office.city}, India</span>
+                        <span className="block text-slate/60">Call or email to arrange a meeting.</span>
+                      </>
+                    )}
                     {office.landmark && <span className="block text-slate/60">{office.landmark}</span>}
-                    <a
-                      href={office.mapsHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline mt-3 inline-block font-semibold"
-                    >
-                      Get directions
-                    </a>
+                    {office.mapsHref && (
+                      <a
+                        href={office.mapsHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline mt-3 inline-block font-semibold"
+                      >
+                        Get directions
+                      </a>
+                    )}
                   </dd>
                 </div>
               ))}
