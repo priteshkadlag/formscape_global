@@ -12,6 +12,7 @@ import Preloader from "@/components/Preloader";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
+import Why from "@/components/Why";
 
 export const metadata: Metadata = pageMeta({
   title: "Structural Engineers & Consultants in Goa | Formscape Global",
@@ -30,6 +31,7 @@ export default function Home() {
       <About />
       <Optimisation />
       <Services />
+      <Why />
       <Projects />
       <Numbers />
       <Break />

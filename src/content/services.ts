@@ -44,7 +44,7 @@ export const services: Service[] = [
     },
     image: "/images/services/structural-design.jpg",
     imageAlt: "Steel structure on site designed by Formscape Global",
-    sectors: ["villas-residences", "commercial-institutional", "hospitality", "industrial-manufacturing"],
+    sectors: ["residential", "commercial", "institutional", "hospitality", "industrial"],
     home: true,
   },
   {
@@ -78,7 +78,7 @@ export const services: Service[] = [
       ],
     },
     code: "IS 456",
-    sectors: ["villas-residences", "commercial-institutional", "hospitality"],
+    sectors: ["residential", "commercial", "institutional", "hospitality"],
     home: false,
   },
   {
@@ -114,7 +114,7 @@ export const services: Service[] = [
     code: "IS 800",
     image: "/images/services/steel-structures.jpg",
     imageAlt: "Steel lattice structure",
-    sectors: ["industrial-manufacturing", "warehousing-logistics", "commercial-institutional", "hospitality"],
+    sectors: ["industrial", "infrastructure", "commercial", "institutional", "hospitality"],
     home: true,
   },
   {
@@ -138,7 +138,7 @@ export const services: Service[] = [
     },
     image: "/images/services/composite-structures.jpg",
     imageAlt: "Steel and concrete composite frame",
-    sectors: ["industrial-manufacturing", "commercial-institutional"],
+    sectors: ["industrial", "commercial", "institutional"],
     home: true,
   },
   {
@@ -163,7 +163,7 @@ export const services: Service[] = [
     code: "IS 3370",
     image: "/images/services/liquid-retaining-structures.jpg",
     imageAlt: "Reinforcement for a liquid retaining structure",
-    sectors: ["villas-residences", "hospitality", "industrial-manufacturing"],
+    sectors: ["residential", "hospitality", "industrial"],
     home: true,
   },
   {
@@ -189,7 +189,7 @@ export const services: Service[] = [
     code: "IS 2974",
     image: "/images/services/machine-foundations.jpg",
     imageAlt: "Piling rig preparing foundations",
-    sectors: ["industrial-manufacturing"],
+    sectors: ["industrial"],
     home: true,
   },
   {
@@ -208,7 +208,7 @@ export const services: Service[] = [
         "Comparison of different possible structural systems",
       ],
     },
-    sectors: ["industrial-manufacturing", "warehousing-logistics", "villas-residences", "commercial-institutional"],
+    sectors: ["industrial", "residential", "commercial", "institutional"],
     home: true,
   },
   {
@@ -230,7 +230,7 @@ export const services: Service[] = [
         "Site supervision, if required",
       ],
     },
-    sectors: ["commercial-institutional", "rehabilitation-retrofitting", "hospitality"],
+    sectors: ["commercial", "institutional", "hospitality"],
     home: true,
   },
   {
@@ -253,7 +253,7 @@ export const services: Service[] = [
     },
     image: "/images/services/fabrication-drawing.jpg",
     imageAlt: "Steel members fabricated from Formscape drawings",
-    sectors: ["industrial-manufacturing", "warehousing-logistics", "rehabilitation-retrofitting"],
+    sectors: ["industrial"],
     home: true,
   },
 ];

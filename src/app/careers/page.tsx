@@ -36,8 +36,8 @@ export default function CareersPage() {
     <>
       <PageIntro
         eyebrow="Careers"
-        title="Build your career in structural engineering."
-        body="We are a growing team of structural engineers and detailers in Porvorim, Goa. If you care about structures that are safe, efficient and buildable, we would like to hear from you."
+        title="Grow as a structural engineer."
+        body="We are a growing team of structural engineers and detailers in Porvorim, Goa. We look for people who take responsibility for their work, share what they know and keep learning."
         crumbs={[{ label: "Careers", href: "/careers" }]}
         image="/images/team/office-team.jpg"
         imageAlt="The Formscape Global team in the Porvorim office"

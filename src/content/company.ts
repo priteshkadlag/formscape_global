@@ -43,7 +43,14 @@ export const whyChoose = [
   },
 ];
 
-export const values = ["Best quality", "Effective planning", "Dedication", "Reliable support"];
+// The client's five guiding principles ("The Formscape Way", 31 Dec 2026).
+export const principles = [
+  "Respect the architect's vision",
+  "Protect the client's investment",
+  "Optimise through intelligent engineering",
+  "Design with construction in mind",
+  "Remain accountable throughout the project",
+];
 
 export const pillars = [
   {
@@ -147,26 +154,35 @@ export const methodology = {
     "At Formscape Global, a structure starts with the architecture and is then proved by engineering.",
     "We follow the same design method on every project, so each structure is safe, efficient and meets the relevant codes.",
   ],
+  // "Our design and delivery process" from the client's FAQ document.
   steps: [
     {
-      title: "Concept",
-      body: "The structural system is developed with the architect until it fits the design, comparing materials and systems along the way.",
+      title: "Understand",
+      body: "We meet architects, clients and developers to understand their vision, requirements and budget.",
     },
     {
-      title: "Analysis & design",
-      body: "Once the system is final, the framework is analysed and designed using current structural analysis software.",
+      title: "Collaborate",
+      body: "We prepare General Arrangement drawings showing columns, beams and slabs, and agree them with the architect.",
     },
     {
-      title: "Cross-check",
-      body: "Analysis and design results are checked thoroughly before anything is converted into drawings.",
+      title: "Engineer",
+      body: "We size the members, then carry out structural analysis and detailed design. Results are cross-checked before they become drawings.",
     },
     {
-      title: "Drawings",
-      body: "Our detailing unit prepares construction drawings to the client's standards or our own, following Indian detailing standards for every joint.",
+      title: "Optimise",
+      body: "We evaluate alternative systems, material quantities and construction costs.",
     },
     {
-      title: "Site support",
-      body: "We stay with the project through construction, answering queries and supervising where required.",
+      title: "Deliver",
+      body: "We release coordinated structural drawings ahead of construction.",
+    },
+    {
+      title: "Monitor",
+      body: "We carry out agreed site inspections using structured quality checklists.",
+    },
+    {
+      title: "Report",
+      body: "We share observations and recommendations with everyone involved in the project.",
     },
   ],
 };
@@ -186,11 +202,53 @@ export const drawings = [
 
 export const companyProfile = "/downloads/formscape-global-company-profile.pdf";
 
-// Questions people ask before hiring a structural engineer. Shown on
-// /services with FAQPage structured data, so search and AI answer engines can
-// quote them. Every answer uses facts stated elsewhere on the site.
-// The client's updated FAQ document has not been received yet (29 Dec 2026).
-export const faqs = [
+// Shown on /services with FAQPage structured data, so search and AI answer
+// engines can quote them.
+type FaqItem = { q: string; a: string };
+
+// Word for word from the client's "Formscape FAQs" document, 31 Dec 2026.
+const founderFaqs: FaqItem[] = [
+  {
+    q: "How does Formscape approach a new project?",
+    a: "Every project begins with a conversation. We meet with architects, clients and developers to understand their vision, requirements, expectations and budget. We believe effective structural engineering begins with listening and understanding before designing.",
+  },
+  {
+    q: "How do you balance architectural vision with structural engineering?",
+    a: "We believe we can truly add value only when our engineering solutions complement the architect’s vision. Rather than imposing a structural system on the architecture, we explore suitable engineering solutions that respect architectural intent while ensuring structural safety, functionality and cost efficiency.",
+  },
+  {
+    q: "What is your structural design process?",
+    a: "Once we receive the architectural drawings, we prepare General Arrangement (GA) drawings outlining the proposed locations of columns, beams, slabs and other structural elements. These drawings are shared with the architect for review and approval. Once the structural arrangement is agreed upon, we proceed with preliminary member sizing, followed by detailed structural analysis, design and detailing.",
+  },
+  {
+    q: "How does Formscape help optimise construction costs?",
+    a: "We evaluate alternative structural systems, design methodologies, member sizes and material quantities to arrive at efficient engineering solutions. Structural optimisation is an iterative process. Wherever opportunities arise for cost savings, we revisit the design and explore alternatives in consultation with the architect and client, without compromising structural safety or architectural intent.",
+  },
+  {
+    q: "Why do you emphasise completing structural drawings before construction begins?",
+    a: "Our approach is to complete structural design and release the required drawings before construction commences, subject to timely design inputs and approvals. This enables clients to assess structural quantities, estimate construction costs, plan procurement and make informed financial decisions before committing to execution. It also helps minimise unexpected costs and delays during construction.",
+  },
+  {
+    q: "What happens if the estimated structural cost exceeds the client’s expectations?",
+    a: "We revisit the design and evaluate alternative structural systems and construction methodologies. We believe the design process should remain flexible enough to accommodate meaningful improvements. This collaborative, back-and-forth process is undertaken in the best interest of the client.",
+  },
+  {
+    q: "Does Formscape’s responsibility end with the submission of structural drawings?",
+    a: "No. We believe that good engineering must translate into good construction. During execution, our engineers undertake agreed site inspections to review reinforcement detailing, structural workmanship and relevant concrete quality checks against approved drawings and project requirements.",
+  },
+  {
+    q: "How does Formscape monitor structural quality during construction?",
+    a: "Our engineers follow structured inspection checklists during site visits. Observations, recommendations and any identified deviations are documented and communicated to clients and relevant stakeholders. This systematic approach promotes accountability, transparency and consistency throughout construction.",
+  },
+  {
+    q: "What is Formscape’s ultimate objective on every project?",
+    a: "Our objective is to deliver a structure that respects the architect’s vision, protects the client’s investment, is safe and efficient, and is practical to construct. We want every project to benefit from our involvement — technically, economically and through the quality of our professional relationships.",
+  },
+];
+
+// Practical questions people ask before hiring a structural engineer. Every
+// answer uses facts stated elsewhere on the site.
+const practicalFaqs: FaqItem[] = [
   {
     q: "How many projects has Formscape Global completed?",
     a: "More than 75, covering about 2 million square feet. They include villas, resorts, showrooms, factories, warehouses and stack towers.",
@@ -240,3 +298,10 @@ export const faqs = [
     a: "The architectural drawings or a sketch, the site location, the type of structure and the stage the project is at. Send them through the enquiry form, on WhatsApp, or call +91 99219 99974.",
   },
 ];
+
+export const faqGroups = [
+  { title: "From the founders", items: founderFaqs },
+  { title: "Practical questions", items: practicalFaqs },
+];
+
+export const faqs = faqGroups.flatMap((g) => g.items);

@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import PageIntro from "@/components/PageIntro";
-import { methodology } from "@/content/company";
+import Principles from "@/components/Principles";
+import { methodology, principles } from "@/content/company";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = pageMeta({
   title: "Structural Design Methodology",
   description:
-    "How we design structures: concept with the architect, analysis in software, cross-checking, and drawings to IS 456, IS 800, IS 3370 and IS 2974.",
+    "How we design and deliver structures in seven steps, from the first meeting to site inspections, to IS 456, IS 800, IS 3370 and IS 2974.",
   path: "/methodology",
 });
 
@@ -29,15 +30,19 @@ export default function MethodologyPage() {
       <section className="bg-cream text-slate">
         <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-28">
           <p className="max-w-3xl text-xl leading-relaxed md:text-2xl">{methodology.intro[1]}</p>
-          <ol className="mt-16 grid gap-px bg-slate/15 md:grid-cols-5">
+          <ol className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {methodology.steps.map((step, i) => (
-              <li key={step.title} className="bg-cream p-6 md:p-8">
+              <li key={step.title} className="border-t-2 border-slate pt-5">
                 <span className="font-mono text-sm text-slate/50">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight">{step.title}</h2>
                 <p className="mt-3 leading-relaxed text-slate/75">{step.body}</p>
               </li>
             ))}
           </ol>
+          <h2 className="mb-6 mt-20 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">
+            Our guiding principles
+          </h2>
+          <Principles items={principles} />
         </div>
       </section>
 

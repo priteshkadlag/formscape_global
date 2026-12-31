@@ -6,8 +6,9 @@ import { Affiliations, ClientLogos } from "@/components/LogoWall";
 import Numbers from "@/components/Numbers";
 import Optimisation from "@/components/Optimisation";
 import PageIntro from "@/components/PageIntro";
+import Principles from "@/components/Principles";
 import { Reveal } from "@/components/Reveal";
-import { affiliations, companyProfile, directors, pillars, story, values, whyChoose } from "@/content/company";
+import { affiliations, companyProfile, directors, pillars, principles, story, whyChoose } from "@/content/company";
 import { projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 import { services } from "@/content/services";
@@ -27,7 +28,7 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About Formscape Global"
         title="We bring life to your designs."
-        body="Structural engineers who work closely with architects and developers, from the first concept to the last drawing."
+        body="Structural engineers who work closely with architects and developers, from the first conversation to inspections on site."
         crumbs={[{ label: "About", href: "/about" }]}
         image="/images/team/site-team.jpg"
         imageAlt="Formscape Global engineers reviewing drawings on site"
@@ -80,7 +81,7 @@ export default function AboutPage() {
               ],
               ["Directors", directors.map((d) => `${d.name} (${d.role})`).join(", ")],
               ["Services", services.map((x) => x.title).join(", ")],
-              ["Sectors", sectors.map((x) => x.name).join(", ")],
+              ["Project categories", sectors.map((x) => x.name).join(", ")],
               ["Projects", `${track.completed} completed; ${projects.length} shown on this site`],
               ["States served", "Goa, Maharashtra, Gujarat, Andhra Pradesh"],
               ["Design codes", "IS 456, IS 800, IS 3370, IS 2974"],
@@ -151,14 +152,8 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-          <ul className="mt-16 flex flex-wrap gap-x-10 gap-y-3 border-y border-slate/15 py-6">
-            {values.map((v) => (
-              <li key={v} className="flex items-center gap-3 text-lg font-semibold">
-                <span aria-hidden="true" className="h-2.5 w-4 -skew-y-[26deg] bg-lime" />
-                {v}
-              </li>
-            ))}
-          </ul>
+          <h3 className="mb-6 mt-16 font-mono text-xs uppercase tracking-[0.3em] text-slate/60">Our guiding principles</h3>
+          <Principles items={principles} />
           <div className="mt-20">
             <Affiliations />
           </div>

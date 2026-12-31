@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </p>
             )}
             <div>
-              <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-slate/60">Sectors</h2>
+              <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-slate/60">Project categories</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {serviceSectors.map((s) => (
                   <span key={s.slug} className="border border-slate/25 px-3 py-2 text-sm font-semibold">

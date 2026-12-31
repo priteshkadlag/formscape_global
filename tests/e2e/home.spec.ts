@@ -88,3 +88,19 @@ test.describe("opening animation without styles", () => {
     await expect(page.locator("#preloader")).toBeHidden();
   });
 });
+
+test("services page answers the founders' questions", async ({ page }) => {
+  await page.goto("/services");
+  const faq = page.locator("#faq");
+  await expect(faq.getByRole("heading", { name: "From the founders" })).toBeVisible();
+  await faq.getByText("Does Formscape’s responsibility end with the submission of structural drawings?").click();
+  await expect(faq.getByText(/our engineers undertake agreed site inspections/)).toBeVisible();
+});
+
+test("brochure downloads from the home page", async ({ page, request }) => {
+  await page.goto("/");
+  const href = await page.getByRole("link", { name: "Download brochure" }).getAttribute("href");
+  const res = await request.get(href!);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("pdf");
+});

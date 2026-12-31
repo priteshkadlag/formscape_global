@@ -5,7 +5,7 @@
 // Use it for anything the client has not yet approved, so no unverified claim
 // goes live.
 
-import { directors } from "./company";
+import { clients, directors } from "./company";
 import { featuredProjects, projectCover } from "./projects";
 import { sectors as sectorList } from "./sectors";
 
@@ -78,8 +78,8 @@ export const track = { completed: "75+", years: "15+", area: "2 million" };
 
 export const hero = {
   eyebrow: "Structural engineers · Goa & Mumbai",
-  title: ["Strong structures that", "cost less to build."],
-  body: "Formscape Global designs the structure of villas, resorts, showrooms and factories. We work with architects and developers to cut columns, open up space and use less steel and concrete.",
+  title: ["Safe structures that", "are efficient to build."],
+  body: "Formscape Global designs the structure of villas, resorts, showrooms and factories. We work alongside architects and developers to open up space and use less steel and concrete.",
   services: [
     { label: "RCC structures", href: "/services/concrete-structures" },
     { label: "Steel & long-span", href: "/services/steel-structures" },
@@ -120,7 +120,7 @@ export const hero = {
 // "In brief" section straight after the hero. The savings are the client's own
 // figures, from the case study pages of the company profile PDF.
 export const overview = {
-  who: "A structural engineering practice led by two engineers. We design the frame that holds a building up, and check that it uses no more material than it needs.",
+  who: "A structural engineering consultancy that works alongside architects and developers. We design structures that are safe, practical to build and use no more material than they need.",
   columns: [
     {
       title: "What we do",
@@ -166,7 +166,7 @@ export const overview = {
 export const about = {
   eyebrow: "Who we are",
   statement:
-    "We are structural engineers who work with architects and developers on the structure of their buildings. We design, detail and check it, from the first concept to the construction documents.",
+    "We are structural engineers who work with architects and developers on the structure of their buildings. We design, detail and check it, from the first conversation through to inspections on site.",
   pillars: [
     {
       title: "Explore",
@@ -220,6 +220,27 @@ export const optimisation = {
   // Placeholder until Nayan shares optimisation before/after images. Cropped to
   // the top of the sheet so the title block (old practice name) never shows.
   image: { src: "/images/drawings/structural-1.jpg", alt: "Roof plan, mezzanine plan and steel frame sections from a Formscape general arrangement drawing" },
+};
+
+// Value proposition on the home page: why structure matters, why this practice,
+// why now (client's "Formscape" sheet, 31 Dec 2026). Claims come from the
+// client's FAQ document and the track record above.
+export const why = {
+  title: ["Before you think", "of a building, think", "of Formscape."],
+  reasons: [
+    {
+      title: "Why structure matters",
+      body: "Roughly 35% of what a building costs is structure. If the design is not settled before work starts, unexpected costs and delays show up on site.",
+    },
+    {
+      title: "Why Formscape",
+      body: `We look for the most efficient structure that respects the architect's vision, without compromising safety. That comes from ${track.years} years of experience, ${track.completed} completed projects and work for more than ${Math.floor(clients.length / 10) * 10} developers, industries, hotels and architects.`,
+    },
+    {
+      title: "Why start now",
+      body: "We aim to finish the structural drawings before construction begins. You see the quantities and the cost before you commit, while changes are still easy to make.",
+    },
+  ],
 };
 
 // The home page "What we do" scene.

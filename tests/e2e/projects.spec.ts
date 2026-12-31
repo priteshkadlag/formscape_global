@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { projectPhotos, projects } from "../../src/content/projects";
 import { expect, test } from "./fixtures";
 
-test("sector filter narrows the project list", async ({ page }) => {
+test("category filter narrows the project list", async ({ page }) => {
   await page.goto("/projects");
   const grid = page.getByRole("list", { name: "Projects" });
   const all = page.getByRole("button", { name: /^All projects/ });
@@ -23,6 +23,18 @@ test("sector filter narrows the project list", async ({ page }) => {
 
   await all.click();
   await expect(grid.getByRole("listitem")).toHaveCount(total);
+});
+
+test("every category on the home page opens its projects", async ({ page }) => {
+  await page.goto("/");
+  const list = page.getByRole("list", { name: "Project categories" });
+  await expect(list.getByRole("listitem")).toHaveCount(7);
+  await list.getByRole("link", { name: "Hospitality" }).click();
+  await expect(page).toHaveURL(/\/projects#hospitality$/);
+  await expect(page.getByRole("button", { name: /^Hospitality/ })).toHaveAttribute("aria-pressed", "true");
+  const grid = page.getByRole("list", { name: "Projects", exact: true });
+  await expect(grid.getByRole("link", { name: /Kings Mansion Resort/ })).toBeVisible();
+  await expect(grid.getByRole("link", { name: /Wadi House/ })).toHaveCount(0);
 });
 
 test("project card opens its detail page", async ({ page }) => {

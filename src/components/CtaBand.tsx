@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { companyProfile } from "@/content/company";
 import { site } from "@/content/site";
 
 // Closing call to action used at the foot of inner pages.
@@ -42,6 +43,13 @@ export default function CtaBand({
             className="flex h-14 items-center border border-ink/40 px-7 font-semibold transition-colors duration-300 hover:bg-ink hover:text-cream"
           >
             Call {site.phone}
+          </a>
+          <a
+            href={companyProfile}
+            download
+            className="flex h-14 items-center border border-ink/40 px-7 font-semibold transition-colors duration-300 hover:bg-ink hover:text-cream"
+          >
+            Download brochure
           </a>
         </div>
       </div>

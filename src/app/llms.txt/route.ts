@@ -1,5 +1,6 @@
 import { directors, faqs } from "@/content/company";
 import { projects } from "@/content/projects";
+import { sectors } from "@/content/sectors";
 import { services } from "@/content/services";
 import { offices, site } from "@/content/site";
 
@@ -21,9 +22,12 @@ export function GET() {
     "## Key pages",
     `- [About](${u("/about")}): the practice, directors, clients and affiliations`,
     `- [Services](${u("/services")}): all services, with frequently asked questions`,
-    `- [Projects](${u("/projects")}): ${projects.length} projects, filterable by sector`,
+    `- [Projects](${u("/projects")}): ${projects.length} projects, filterable by category`,
     `- [Independent review](${u("/independent-review")}): proof checking for clients who already have a consultant`,
     `- [Contact](${u("/contact")})`,
+    "",
+    "## Project categories",
+    ...sectors.map((s) => `- ${s.name}: ${s.covers}`),
     "",
     "## Services",
     ...services.map((s) => `- [${s.title}](${u(`/services/${s.slug}`)}): ${s.summary}`),
