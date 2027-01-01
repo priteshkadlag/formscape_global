@@ -24,5 +24,5 @@ test("project filter wraps and still works by touch", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: /^Hospitality/ }).tap();
   await expect(page.getByRole("button", { name: /^Hospitality/ })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /Kings Mansion Resort/ })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /King's Mansion Resort/ })).toBeVisible();
 });

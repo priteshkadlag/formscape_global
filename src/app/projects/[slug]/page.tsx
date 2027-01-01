@@ -57,9 +57,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const study = project.caseStudy;
   const studyLists = study && [
-    { title: "The challenge", items: study.challenges },
-    { title: "What we designed", items: study.solutions },
-    { title: "The result", items: study.results },
+    { title: "Engineering challenges", items: study.challenges },
+    { title: "Engineering solutions", items: study.solutions },
+    { title: "Value delivered", items: study.results },
   ];
 
   const related = projects
@@ -161,7 +161,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               >
                 {study.headline}
               </h2>
-              <p className="mt-8 max-w-3xl text-lg leading-relaxed text-slate/75">{study.intro}</p>
+              <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate/75">
+                {study.intro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </div>
             <div className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-10">
               {studyLists.map((l) => (
@@ -178,6 +182,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 </div>
               ))}
             </div>
+            {study.expertise && (
+              <div className="mt-14">
+                <h3 className="text-xl font-bold">Expertise applied</h3>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {study.expertise.map((item) => (
+                    <li key={item} className="border border-slate/25 px-3 py-2 text-sm font-semibold">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
       )}

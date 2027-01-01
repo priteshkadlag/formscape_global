@@ -19,13 +19,19 @@ import type { SectorSlug } from "./sectors";
 
 export type Spec = { label: string; value: string };
 
-/** Longer engineering write-up, from the case study documents the client supplies. */
+/**
+ * Longer engineering write-up. For KIA, Mandrem, Latambarcem and King's Mansion
+ * this is the client's own text from the case study documents (headline and
+ * intro come from "Website & Company Profile Content"). Do not reword it.
+ */
 export type CaseStudy = {
   headline: string;
-  intro: string;
+  /** Paragraphs under the headline. */
+  intro: string[];
   challenges: string[];
   solutions: string[];
   results: string[];
+  expertise?: string[];
 };
 
 export type Project = {
@@ -70,9 +76,10 @@ const all: Project[] = [
     client: "ADC Kia (Automotiveis De Cristal)",
     sectors: ["commercial"],
     summary:
-      "Structural design of a car showroom with a 34 m column-free span: concrete up to plinth level, and a steel portal frame with tubular roof trusses above.",
+      "Structural design of an automobile showroom with a 34-metre column-free span, comprising RCC construction up to plinth level and a structural steel superstructure above.",
     scope: "Structural design",
     specs: [
+      { label: "Site", value: "AB Motor Park, Verna Airport Road, Sancoale" },
       { label: "Built-up area", value: "1,300 m²" },
       { label: "Span", value: "34 m, column-free" },
       { label: "Trusses", value: "Tata YST 310 tubular sections" },
@@ -84,28 +91,39 @@ const all: Project[] = [
     alt: "Completed KIA Motors showroom at Verna with its red fascia and glazed front",
     featured: true,
     caseStudy: {
-      headline: "34 metres without a column.",
-      intro:
-        "The architecture called for an open showroom floor and left little depth for the roof structure. Both had to be solved in the same frame.",
+      headline: "Spanning 34 Metres: Engineering Beyond Conventional Limits",
+      intro: [
+        "The KIA Motors showroom in Verna presented a unique engineering challenge — achieving a 34-metre column-free span within a restricted structural depth.",
+        "Formscape Global developed a portal frame system incorporating Tata YST 310 tubular steel trusses and Jindal universal beam columns, supported on an RCC substructure.",
+        "The solution demonstrates our expertise in long-span steel engineering, structural optimisation and the integration of complex architectural requirements with practical engineering solutions.",
+      ],
       challenges: [
-        "A 34 m clear span with no intermediate columns",
-        "Restricted depth for the roof trusses",
-        "Architectural requirements to be met without losing structural efficiency",
+        "Achieving a 34-metre clear span without intermediate columns",
+        "Accommodating a restricted truss depth",
+        "Maintaining architectural requirements while achieving structural efficiency",
       ],
       solutions: [
-        "Steel portal frame system for the long span",
-        "Roof trusses in Tata YST 310 tubular sections",
-        "Columns in Jindal universal beam sections",
-        "Reinforced concrete construction up to plinth level",
+        "Adopted a steel portal frame system to achieve the required long span",
+        "Designed roof trusses using Tata YST 310 tubular steel sections",
+        "Utilised Jindal universal beam sections for steel columns",
+        "Developed a structural configuration to accommodate the restricted truss depth",
       ],
       results: [
-        "Unobstructed showroom floor across the full 34 m",
-        "Trusses that fit the depth the architecture allowed",
-        "More freedom in planning the showroom and displaying vehicles",
+        "Unobstructed showroom space across the 34-metre span",
+        "Structural solution accommodating architectural depth restrictions",
+        "Greater flexibility in showroom planning and vehicle display",
+      ],
+      expertise: [
+        "Long-span structural steel design",
+        "Portal frame engineering",
+        "Tubular truss design",
+        "Structural optimisation",
+        "Hybrid RCC and steel construction",
+        "Architectural integration",
       ],
     },
     published: true,
-    note: "Client name spelled as in the case study document; confirm the spelling. The Drive subfolder 'Not to be used' holds photos the client does not want published.",
+    note: "The Drive subfolder 'Not to be used' holds photos the client does not want published.",
   },
   {
     slug: "isprava-mandrem",
@@ -115,7 +133,7 @@ const all: Project[] = [
     architect: "Studio Bemodio and Broadway Malyan",
     sectors: ["residential"],
     summary:
-      "Five estates and ten villas on a sloping site in Mandrem, each with its own swimming pool, with retaining walls more than 8 m high.",
+      "Structural engineering consultancy for Isprava's luxury residential development in Mandrem, comprising 5 estates and 10 villas, each with a private swimming pool and an external spiral staircase.",
     scope: "Structural design",
     specs: [
       { label: "Size", value: "5 estates and 10 villas" },
@@ -127,41 +145,61 @@ const all: Project[] = [
     alt: "Hillside villas at Mandrem with swimming pools raised above the slope",
     featured: true,
     caseStudy: {
-      headline: "Fifteen homes on a hillside.",
-      intro:
-        "The plots fall steeply, sit close to their boundaries and carry a swimming pool each. Most of the engineering went into the ground: foundations, retaining walls and pool supports.",
+      headline: "Engineering Excellence on Challenging Terrain",
+      intro: [
+        "Isprava’s luxury residential development in Mandrem, Goa, comprising five estates and ten villas, presented complex engineering challenges ranging from sloping terrain and overlapping foundations to high retaining walls, swimming pools over backfilled soil and architecturally demanding steel staircases.",
+        "Formscape Global addressed these challenges through structural optimisation, combined foundations, L-shaped retaining walls, dedicated RCC framing systems for swimming pools and customised single-flight steel staircases.",
+        "The project reflects our expertise in value engineering, material optimisation and delivering efficient, practical structural solutions while preserving architectural intent.",
+      ],
       challenges: [
-        "Large changes in ground level across the site",
-        "Overlapping footings between neighbouring columns",
-        "Retaining walls over 8 m high, with foundations that could not cross the plot boundary",
-        "Swimming pools on backfilled soil, at risk of uneven settlement",
-        "Single-flight steel staircases inside all five estates",
+        "Sloping terrain: Accommodating significant variations in ground levels across the development",
+        "Overlapping foundations: Resolving conflicts between adjacent isolated footings",
+        "High retaining walls: Designing retaining structures exceeding 8 metres in height",
+        "Property boundary restrictions: Designing retaining wall foundations without encroaching into adjoining plots",
+        "Swimming pools on backfilled soil: Addressing potential differential settlement and structural stability concerns",
+        "Internal MS staircases: Designing single-flight mild steel staircases for all five estates while satisfying structural and architectural requirements",
+        "Structural optimisation: Rationalising concrete and reinforcement steel quantities without compromising structural performance",
       ],
       solutions: [
-        "Combined footings wherever isolated footings overlapped",
-        "L-shaped concrete retaining walls with one-sided foundations",
-        "A separate concrete frame under each pool, so it does not rest on the backfill",
-        "Steel staircases sized to suit both the structure and the architecture",
+        "Structural optimisation: Optimised structural elements for efficient utilisation of concrete and reinforcement steel",
+        "Combined foundations: Introduced combined footings wherever isolated foundations overlapped, simplifying foundation layout and construction",
+        "L-shaped retaining walls: Designed L-shaped RCC retaining walls with one-sided foundations to accommodate property boundary restrictions without encroaching into adjacent plots",
+        "Swimming pool support: Introduced dedicated RCC footing–column–beam–slab systems to support swimming pools independently of the backfilled soil, mitigating differential settlement risks",
+        "Internal MS staircases: Designed single-flight mild steel staircases using optimised structural steel members that satisfy structural requirements and complement the architectural intent",
+        "Terrain-sensitive design: Developed structural systems accommodating varying site levels while preserving the architectural configuration",
       ],
       results: [
-        "Efficient use of concrete and reinforcement steel",
-        "Simpler foundation layouts",
-        "Retaining walls kept inside the property line",
-        "The architectural design preserved",
+        "Efficient utilisation of concrete and reinforcement steel",
+        "Simplified foundation layouts and construction",
+        "Retaining wall solutions within property boundaries",
+        "Mitigation of differential settlement risks for swimming pools",
+        "Structural steel staircases integrated with architectural aesthetics",
+        "Practical and efficient engineering solutions for challenging terrain",
+        "Preservation of architectural intent",
+      ],
+      expertise: [
+        "Structural Optimisation",
+        "Value Engineering",
+        "Complex Foundation Design",
+        "Retaining Wall Engineering",
+        "Structural Steel Design",
+        "Material Optimisation",
+        "Architectural Integration",
+        "Constructability",
       ],
     },
     published: true,
-    note: "Photos: Carino, Fresca, Azora and Clara villas. Architect names as spelled in the case study; confirm.",
+    note: "Photos: Carino, Fresca, Azora and Clara villas.",
   },
   {
     slug: "latambarcem-brewery-bicholim",
-    name: "Latambarcem Breweries",
+    name: "Latambarcem Brewers",
     location: "Bicholim, Goa",
-    client: "Latambarcem Breweries Pvt. Ltd.",
+    client: "Latambarcem Brewers",
     architect: "Roheet Hede & Associates",
     sectors: ["industrial"],
     summary:
-      "An old industrial building converted into a working brewery of about 2,500 m². New 18 m steel portal frames were combined with parts of the existing building, which were kept and retrofitted.",
+      "Formscape Global's first industrial project: the structural design of a brewery facility of approximately 2,500 m², retaining and retrofitting part of the existing building.",
     scope: "Structural design and retrofitting",
     specs: [
       { label: "Built-up area", value: "Approx. 2,500 m²" },
@@ -170,31 +208,55 @@ const all: Project[] = [
       { label: "Lattice", value: "Tata YST 310 tubular sections" },
       { label: "Connections", value: "Bolted" },
     ],
-    photos: 12,
-    construction: [2, 3, 4, 5, 6, 7, 10, 11, 12],
+    photos: 15,
+    construction: [2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15],
     alt: "Finished brewery building at Bicholim with a glazed steel-framed facade",
     featured: true,
     caseStudy: {
-      headline: "Lighter steel, faster construction.",
-      intro:
-        "This was our first industrial project. The client wanted a light, steel-efficient structure that could be built quickly, while keeping part of the old building.",
+      headline: "Engineering More with Less: Designing for Speed and Efficiency",
+      intro: [
+        "Latambarcem Brewers marked Formscape Global's entry into industrial structural engineering.",
+        "Spread across approximately 2,500 m², the project presented a unique challenge — developing a lightweight, steel-efficient industrial facility while retaining part of the existing building and accelerating construction.",
+        "Formscape Global adopted a hybrid RCC and steel structural system, incorporating portal frames designed using Tata YST 310 tubular steel sections and Jindal universal beams. A bolted connection system facilitated efficient assembly, while detailed shop drawings assisted the on-site fabrication team in executing the design.",
+        "The existing roof was retrofitted, allowing valuable structural assets to be retained rather than completely demolished.",
+        "The project demonstrates our ability to integrate structural optimisation, value engineering, adaptive reuse and construction efficiency, bridging the gap between engineering design and on-site execution.",
+      ],
       challenges: [
-        "Keeping steel consumption and construction cost low",
-        "Retaining and retrofitting part of the existing building",
-        "Joining new and existing structural systems",
-        "Simple fabrication and erection on site",
+        "Achieving a lightweight structural steel system",
+        "Optimising steel consumption and construction costs",
+        "Retaining and retrofitting part of the existing structure",
+        "Accelerating the construction process",
+        "Ensuring ease of on-site fabrication and erection",
+        "Integrating new and existing structural systems",
       ],
       solutions: [
-        "Concrete up to plinth level with a steel superstructure above",
-        "Portal frames in Tata YST 310 tubular sections and Jindal universal beams",
-        "Bolted connections for quicker assembly",
-        "Existing roof structure retrofitted",
-        "Detailed shop drawings for the fabrication team on site",
+        "Adopted a hybrid structural system comprising RCC construction up to plinth level and a structural steel superstructure above to accelerate construction",
+        "Designed steel portal frames using Tata YST 310 tubular steel sections and Jindal universal beams",
+        "Adopted a bolted connection system to facilitate efficient assembly and erection",
+        "Retained part of the existing building and retrofitted its roof structure",
+        "Optimised structural configurations to minimise steel consumption",
+        "Assisted the on-site fabrication team with detailed shop drawings to facilitate accurate fabrication and smooth execution",
+        "Worked closely with the fabrication team to translate structural design into practical construction solutions",
       ],
       results: [
-        "A lightweight, material-efficient structure",
-        "Less demolition and rebuilding",
-        "Closer coordination between design and site",
+        "Lightweight and material-efficient structural system",
+        "Faster construction through hybrid RCC and steel construction",
+        "Ease of fabrication, assembly and erection through bolted connections",
+        "Reduced demolition and reconstruction requirements",
+        "Effective utilisation of existing structural assets",
+        "Improved coordination between structural design and on-site execution",
+        "Practical and economical engineering solutions",
+      ],
+      expertise: [
+        "Industrial structural engineering",
+        "Portal frame engineering",
+        "Lightweight structural steel design",
+        "Bolted connection design",
+        "Hybrid RCC and steel construction",
+        "Structural optimisation",
+        "Structural retrofitting and adaptive reuse",
+        "Shop drawing and fabrication assistance",
+        "Value engineering",
       ],
     },
     published: true,
@@ -202,43 +264,71 @@ const all: Project[] = [
   },
   {
     slug: "kings-mansion-candolim",
-    name: "Kings Mansion Resort",
+    name: "King's Mansion Resort",
     location: "Candolim, Goa",
     client: "JMJ Group",
     architect: "Gauravi Creations",
     sectors: ["hospitality"],
-    summary: "A private beachfront villa in Candolim turned into a 48-key resort, by strengthening the existing buildings and adding new concrete structures between them.",
+    summary:
+      "Structural redevelopment of an existing luxury estate into a 48-key resort, involving the retention, retrofitting and strengthening of existing buildings alongside new RCC structures.",
     scope: "Redesign, retrofitting and extension",
     specs: [{ label: "Size", value: "48 keys" }],
-    photos: 9,
-    construction: [4, 5, 6, 7, 8, 9],
-    alt: "Kings Mansion resort in Candolim after its redevelopment",
+    photos: 10,
+    construction: [4, 5, 6, 7, 8, 9, 10],
+    alt: "King's Mansion resort in Candolim after its redevelopment",
     featured: true,
     caseStudy: {
-      headline: "A villa becomes a 48-key resort.",
-      intro:
-        "The property, formerly known as Kingfisher Villa, was redeveloped as a beachfront resort. We designed the structure for the change of use, keeping existing buildings wherever feasible.",
+      headline: "Reimagining an Iconic Landmark Through Structural Engineering",
+      intro: [
+        "Once the private residence of Vijay Mallya, the iconic Kingfisher Villa in Candolim has been reimagined as King's Mansion, a 48-key luxury beachfront resort by JMJ Group.",
+        "The project presented Formscape Global with a unique engineering challenge — transforming an existing landmark while preserving valuable structural assets and accommodating new architectural requirements.",
+        "Our engineering team designed new RCC structures between existing buildings, resolved complex foundation conflicts and accommodated essential underground infrastructure within restricted spaces.",
+        "Through structural steel load-transfer systems, retrofitting, strengthening and selective reconstruction, we enabled new architectural possibilities while retaining existing structures wherever feasible.",
+        "The project showcases Formscape Global's expertise in structural transformation, complex foundation engineering, adaptive reuse and value engineering.",
+        "Preserving the past. Engineering the future.",
+      ],
       challenges: [
-        "New structures to be built between existing buildings",
-        "New footings overlapping existing ones",
-        "Load-bearing walls to be removed without losing stability",
-        "Water tanks, septic tanks and soak pits to fit in tight spaces",
+        "Designing new structures between existing buildings",
+        "Resolving overlapping new and existing footings",
+        "Accommodating underground water tanks, septic tanks and soak pits within restricted spaces",
+        "Removing existing load-bearing walls while maintaining structural stability",
+        "Retrofitting and strengthening existing buildings",
+        "Integrating additional RCC guest rooms with existing structures",
+        "Identifying structures suitable for retention, demolition and reconstruction",
       ],
       solutions: [
-        "Foundation layouts that resolve the clashes between old and new footings",
-        "Structural steel load-transfer systems in place of load-bearing walls",
-        "Existing members retrofitted and strengthened",
-        "Additional guest rooms in reinforced concrete",
-        "Demolition and rebuilding only where necessary",
+        "Developed foundation layouts to resolve conflicts between new and existing footings",
+        "Optimised structural layouts to accommodate underground water tanks, septic tanks and soak pits",
+        "Designed structural steel load-transfer systems to facilitate the removal of existing load-bearing walls",
+        "Retrofitted and strengthened existing structural elements to accommodate revised architectural requirements",
+        "Designed additional guest rooms using RCC construction",
+        "Adopted selective demolition and reconstruction wherever necessary",
+        "Integrated newly designed structural systems with retained buildings",
       ],
       results: [
-        "Existing buildings kept in use instead of full demolition",
-        "More freedom for the architect once the walls were removed",
-        "Extra guest rooms within an already built-up site",
+        "Preservation and effective utilisation of existing structural assets",
+        "Greater architectural flexibility through the removal of load-bearing walls",
+        "Creation of additional hospitality spaces within an existing development",
+        "Efficient accommodation of underground infrastructure within restricted spaces",
+        "Reduced requirement for complete demolition and reconstruction",
+        "Effective integration of new and existing structural systems",
+        "Transformation of an iconic private residence into a luxury hospitality destination",
+      ],
+      expertise: [
+        "Hospitality structural engineering",
+        "Structural retrofitting and rehabilitation",
+        "Structural strengthening",
+        "Structural steel load-transfer systems",
+        "Complex foundation engineering",
+        "RCC and structural steel design",
+        "Adaptive reuse of existing structures",
+        "Structural optimisation",
+        "Value engineering",
+        "Architectural and infrastructure integration",
       ],
     },
     published: true,
-    note: "The case study document also covers the property's ownership history (named individuals, auctions, sale price). Left out on purpose; confirm before adding.",
+    note: "Text is the document's 'Website & Company Profile Content' section. Its separate 'Project History' section (bank auctions, buyer, sale price) is left out on purpose.",
   },
   {
     slug: "caculo-mall-roof-panaji",
@@ -287,8 +377,9 @@ const all: Project[] = [
     ],
     caseStudy: {
       headline: "30 metres tall, designed for cyclonic wind.",
-      intro:
+      intro: [
         "The port sits on a cyclone-prone coast. The tower had to stay light while standing 30 m high in those winds.",
+      ],
       challenges: ["A height of 30 m", "Cyclonic wind loads", "A lightweight structure"],
       solutions: ["High-strength tubular box sections"],
       results: ["Fast, efficient construction", "The project was completed early"],
@@ -494,8 +585,9 @@ const all: Project[] = [
     highlight: "8,000 kg of structural steel saved, worth about ₹10 lakh.",
     caseStudy: {
       headline: "25 metres clear, with less steel.",
-      intro:
+      intro: [
         "Yanni Infra Projects needed an economical warehouse with an open floor. The design brought the steel weight below that of a pre-engineered building.",
+      ],
       challenges: ["A 25 m span at a low cost", "Steel consumption to be kept to a minimum", "Site visits needed at the right time"],
       solutions: [
         "A 25 m portal frame at 27 kg of steel per m², against 35 kg per m² for a pre-engineered building",

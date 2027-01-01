@@ -33,23 +33,23 @@ test("every category on the home page opens its projects", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects#hospitality$/);
   await expect(page.getByRole("button", { name: /^Hospitality/ })).toHaveAttribute("aria-pressed", "true");
   const grid = page.getByRole("list", { name: "Projects", exact: true });
-  await expect(grid.getByRole("link", { name: /Kings Mansion Resort/ })).toBeVisible();
+  await expect(grid.getByRole("link", { name: /King's Mansion Resort/ })).toBeVisible();
   await expect(grid.getByRole("link", { name: /Wadi House/ })).toHaveCount(0);
 });
 
 test("project card opens its detail page", async ({ page }) => {
   await page.goto("/projects");
-  await page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /Latambarcem Breweries/ }).click();
+  await page.getByRole("list", { name: "Projects" }).getByRole("link", { name: /Latambarcem Brewers/ }).click();
   await expect(page).toHaveURL(/\/projects\/latambarcem-brewery-bicholim$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Latambarcem Breweries");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Latambarcem Brewers");
   await expect(page.getByText("Span: 18 m steel portal frame.")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Projects" })).toBeVisible();
 });
 
 test("a project with a case study shows it", async ({ page }) => {
   await page.goto("/projects/isprava-mandrem");
-  const study = page.getByRole("region", { name: "Fifteen homes on a hillside." });
-  for (const title of ["The challenge", "What we designed", "The result"]) {
+  const study = page.getByRole("region", { name: "Engineering Excellence on Challenging Terrain" });
+  for (const title of ["Engineering challenges", "Engineering solutions", "Value delivered", "Expertise applied"]) {
     await expect(study.getByRole("heading", { name: title })).toBeVisible();
   }
   await page.goto("/projects/isprava-alvora");

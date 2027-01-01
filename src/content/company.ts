@@ -118,11 +118,11 @@ export const clients: Client[] = [
   { name: "Molbio Diagnostics", group: "Industry", logo: `${L}molbio.png`, light: true },
   { name: "Goa Glass Fibre (3B Fibreglass)", group: "Industry", logo: "/images/logos/3b-fibreglass.png" },
   { name: "Yanni Infra Projects", group: "Industry", logo: `${L}yanni-infra.png` },
-  { name: "Latambarcem Breweries", group: "Industry", logo: `${L}latambarcem.png` },
+  { name: "Latambarcem Brewers", group: "Industry", logo: `${L}latambarcem.png` },
   { name: "Caculo Group", group: "Industry", logo: `${L}caculo-mall.png` },
   { name: "Darashaw", group: "Industry", logo: "/images/logos/darashaw.png" },
   { name: "Planet Hollywood Goa", group: "Hospitality", logo: "/images/logos/planet-hollywood.png" },
-  { name: "Kings Mansion Resort", group: "Hospitality", logo: null },
+  { name: "King's Mansion Resort", group: "Hospitality", logo: null },
   { name: "Hede Business Group", group: "Hospitality", logo: `${L}hede-business-group.png` },
   { name: "Thalassa", group: "Hospitality", logo: `${L}thalassa.png` },
   { name: "Roheet Hede & Associates", group: "Architects", logo: `${L}roheet-hede.png` },
@@ -263,7 +263,7 @@ const practicalFaqs: FaqItem[] = [
   },
   {
     q: "Can you strengthen or extend an existing building?",
-    a: "Yes. At King's Mansion in Candolim we retrofitted the existing buildings and added new concrete structures between them to create a 48-key resort. At Latambarcem Breweries we kept part of an old industrial building and retrofitted its roof.",
+    a: "Yes. At King's Mansion in Candolim we retrofitted the existing buildings and added new concrete structures between them to create a 48-key resort. At Latambarcem Brewers we kept part of an old industrial building and retrofitted its roof.",
   },
   {
     q: "What does a structural engineer do on a building project?",
